@@ -1,0 +1,14 @@
+relationship 53656286-1897-4904-a342-1f3e37c5eee2
+	fromColumn: vw_ReporteImpacto360.Fecha
+	toColumn: Dim_Calendario.Fecha
+
+relationship 34c9e48f-650b-4aac-b417-c784a9213cfc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_Clientes360_ABC.PrimeraCompra
+	toColumn: LocalDateTable_8862850b-a833-4fd3-a985-8b4f3efe332a.Date
+
+relationship 055462a7-28ab-48ad-adb8-8b5be308640b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_Clientes360_ABC.UltimaCompra
+	toColumn: LocalDateTable_3e0904ff-fd86-4265-90b6-5216bad51c33.Date
+

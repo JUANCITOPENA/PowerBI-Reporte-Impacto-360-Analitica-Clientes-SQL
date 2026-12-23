@@ -1,0 +1,22 @@
+model Model
+	culture: es-DO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-DO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["vw_ReporteImpacto360","_Medidas","ServidorSQL","BaseDatosSQL","vw_Clientes360_ABC"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table vw_ReporteImpacto360
+ref table Dim_Calendario
+ref table _Medidas
+ref table vw_Clientes360_ABC
+ref table DateTableTemplate_39f5cd83-66ab-4f36-8104-3e6f43ad0631
+ref table LocalDateTable_8862850b-a833-4fd3-a985-8b4f3efe332a
+ref table LocalDateTable_3e0904ff-fd86-4265-90b6-5216bad51c33
+

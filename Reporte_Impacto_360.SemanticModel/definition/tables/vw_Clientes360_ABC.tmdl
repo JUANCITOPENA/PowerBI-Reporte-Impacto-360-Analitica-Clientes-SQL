@@ -1,0 +1,164 @@
+table vw_Clientes360_ABC
+	lineageTag: ed57b012-a476-5fe1-a8a3-45daac61b559
+
+	column ClienteID
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 8cdf726b-ffd1-53d7-818e-487a30bf2299
+		summarizeBy: count
+		sourceColumn: ClienteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: da69d86d-043d-5153-9e52-6b26b4b11000
+		summarizeBy: none
+		sourceColumn: Cliente
+
+	column TipoCliente
+		dataType: string
+		lineageTag: 6cb80c88-b788-5fcd-ad3c-144eb0bba334
+		summarizeBy: none
+		sourceColumn: TipoCliente
+
+	column Ciudad
+		dataType: string
+		lineageTag: af3433e2-2971-5844-b92b-f37b4ac60fbf
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+	column CondicionPago
+		dataType: string
+		lineageTag: 25540030-ad49-5aa8-8d4d-942a0c34b1d7
+		summarizeBy: none
+		sourceColumn: CondicionPago
+
+	column MetodoPagoHabitual
+		dataType: string
+		lineageTag: bf6ddc34-9530-5d6d-a53b-23c7d741336e
+		summarizeBy: none
+		sourceColumn: MetodoPagoHabitual
+
+	column TotalPedidos
+		dataType: int64
+		formatString: #,##0
+		lineageTag: ed3f4e7b-608d-5442-aa29-1fa18b6343b9
+		summarizeBy: sum
+		sourceColumn: TotalPedidos
+
+	column UnidadesTotales
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 511b3b98-7983-50ce-84f0-11477aa1d5a3
+		summarizeBy: sum
+		sourceColumn: UnidadesTotales
+
+	column IngresosNetos
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 6f6d48da-8415-596c-8eb4-287069ccd107
+		summarizeBy: sum
+		sourceColumn: IngresosNetos
+
+	column UtilidadNeta
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 67ecd76b-d347-5592-a3ce-080cbcfb766c
+		summarizeBy: sum
+		sourceColumn: UtilidadNeta
+
+	column MargenPct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: cd61e8aa-1f45-509e-84e9-bacd164d909d
+		summarizeBy: sum
+		sourceColumn: MargenPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimeraCompra
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5071435e-fb46-515d-9385-dc8856b4a416
+		summarizeBy: none
+		sourceColumn: PrimeraCompra
+
+		variation Variation
+			isDefault
+			relationship: 34c9e48f-650b-4aac-b417-c784a9213cfc
+			defaultHierarchy: LocalDateTable_8862850b-a833-4fd3-a985-8b4f3efe332a.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column UltimaCompra
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d50ace95-d4bd-539e-9abb-3c3acdc5989a
+		summarizeBy: none
+		sourceColumn: UltimaCompra
+
+		variation Variation
+			isDefault
+			relationship: 055462a7-28ab-48ad-adb8-8b5be308640b
+			defaultHierarchy: LocalDateTable_3e0904ff-fd86-4265-90b6-5216bad51c33.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AntiguedadDias
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 78a401fc-f8e1-547d-bdde-cbece0a4643f
+		summarizeBy: sum
+		sourceColumn: AntiguedadDias
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiasRecencia
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d86bd2fd-47ff-5fd0-8a7a-f0bd6488228e
+		summarizeBy: sum
+		sourceColumn: DiasRecencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column RankingIngresos
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 64bf0d4c-b6ed-5e3a-8d81-096e0e817ed8
+		summarizeBy: sum
+		sourceColumn: RankingIngresos
+
+		annotation SummarizationSetBy = Automatic
+
+	column PctAcumuladoPareto
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 19974ea7-1559-58e5-bd43-e8c11a8fc9b6
+		summarizeBy: sum
+		sourceColumn: PctAcumuladoPareto
+
+		annotation SummarizationSetBy = Automatic
+
+	column SegmentoABC
+		dataType: string
+		lineageTag: 230e4a57-75e0-58af-958b-21435d089475
+		summarizeBy: none
+		sourceColumn: SegmentoABC
+
+	column EstatusActividad
+		dataType: string
+		lineageTag: 97a96f0d-bee0-5a02-be97-af2bb30290ab
+		summarizeBy: none
+		sourceColumn: EstatusActividad
+
+	partition vw_Clientes360_ABC = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("(localdb)\MSSQLLocalDB", "VentasAnalitica360"),
+				    dbo_vw_Clientes360_ABC = Origen{[Schema="dbo",Item="vw_Clientes360_ABC"]}[Data]
+				in
+				    dbo_vw_Clientes360_ABC
+

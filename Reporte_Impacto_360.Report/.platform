@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Reporte_Impacto_360"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1c5023b7-c170-4804-9772-fab06ddca6f7"
+  }
+}

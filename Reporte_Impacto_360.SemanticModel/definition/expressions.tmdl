@@ -1,0 +1,10 @@
+expression ServidorSQL = "(localdb)\MSSQLLocalDB" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 525dbae2-eb7a-4486-b233-e87c9bc27985
+
+	annotation PBI_ResultType = Text
+
+expression BaseDatosSQL = "VentasAnalitica360" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2b6fb5ce-cdc2-41d5-bbad-091ff281842b
+
+	annotation PBI_ResultType = Text
+

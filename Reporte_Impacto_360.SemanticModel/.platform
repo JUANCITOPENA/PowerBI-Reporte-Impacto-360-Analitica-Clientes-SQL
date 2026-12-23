@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Reporte_Impacto_360"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7fa8bf5a-232b-46bc-b9f7-844cd47c82c0"
+  }
+}

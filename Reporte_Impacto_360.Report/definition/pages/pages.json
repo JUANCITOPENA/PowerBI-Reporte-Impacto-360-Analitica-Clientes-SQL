@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "page_resumen_ejecutivo",
+    "page_analitica_clientes",
+    "page_logistica",
+    "page_rentabilidad",
+    "page_clientes_abc",
+    "page_autor",
+    "tt_01_evolucion_mensual",
+    "tt_02_categoria_rentabilidad",
+    "tt_03_segmento_cliente",
+    "tt_04_zona_supervisor",
+    "tt_05_campanas_descuento",
+    "tt_06_cliente_vip_cartera",
+    "tt_07_logistica_ciudad",
+    "tt_08_cobranza_pago",
+    "tt_09_incidencias_tendencia",
+    "tt_10_producto_inventario",
+    "tt_11_clientes_abc"
+  ],
+  "activePageName": "page_resumen_ejecutivo"
+}

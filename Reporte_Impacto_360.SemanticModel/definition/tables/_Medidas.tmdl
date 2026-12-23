@@ -1,0 +1,970 @@
+table _Medidas
+	lineageTag: 155d30b7-b4ab-47ef-bc42-dcc136b7077f
+
+	measure 'Ingresos Netos' = COALESCE(SUM(vw_ReporteImpacto360[VentaNeta]), 0)
+		formatString: #,##0
+		displayFolder: 01. Finanzas
+		lineageTag: afb2e28a-0538-425f-b3bc-45da14186d63
+
+	measure 'Costo Total' = COALESCE(SUM(vw_ReporteImpacto360[CostoTotal]), 0)
+		formatString: #,##0
+		displayFolder: 01. Finanzas
+		lineageTag: eaab54c2-9ace-40dc-ad9d-792bd707c393
+
+	measure 'Utilidad Neta' = COALESCE(SUM(vw_ReporteImpacto360[UtilidadNeta]), 0)
+		formatString: #,##0
+		displayFolder: 01. Finanzas
+		lineageTag: 69e203b2-09bd-4c59-920d-75247b8dcc76
+
+	measure 'Margen Neto %' = COALESCE(DIVIDE([Utilidad Neta], [Ingresos Netos], 0), 0)
+		formatString: 0.0%
+		displayFolder: 01. Finanzas
+		lineageTag: cc07aa3f-88d1-4255-9155-68a996e0d17b
+
+	measure 'Descuento Promedio %' = COALESCE(AVERAGE(vw_ReporteImpacto360[Descuento]), 0)
+		formatString: 0.0%
+		displayFolder: 01. Finanzas
+		lineageTag: a702acf5-8acd-4ce9-8964-b12fc45c4ff7
+
+	measure 'Pedidos Totales' = COALESCE(DISTINCTCOUNT(vw_ReporteImpacto360[VentaID]), 0)
+		formatString: #,##0
+		displayFolder: 01. Finanzas
+		lineageTag: ef5bdc6e-7fec-42fd-9da4-41ac7d86fa46
+
+	measure 'Unidades Vendidas' = COALESCE(SUM(vw_ReporteImpacto360[Cantidad]), 0)
+		formatString: #,##0
+		displayFolder: 01. Finanzas
+		lineageTag: d6ffcfc7-8d5a-49d0-beff-be295f768043
+
+	measure 'Ingresos Netos RD$' = "RD$ " & FORMAT(COALESCE([Ingresos Netos], 0), "#,##0")
+		displayFolder: 01. Finanzas
+		lineageTag: a0e74e14-7631-4909-88ef-e7785b53fd65
+
+	measure 'Costo Total RD$' = "RD$ " & FORMAT(COALESCE([Costo Total], 0), "#,##0")
+		displayFolder: 01. Finanzas
+		lineageTag: 2c6fdbe6-6396-42b5-a41c-0f6e2b910e8b
+
+	measure 'Utilidad Neta RD$' = "RD$ " & FORMAT(COALESCE([Utilidad Neta], 0), "#,##0")
+		displayFolder: 01. Finanzas
+		lineageTag: 638d6c0e-ead4-4fe5-a48a-b4c1eb837097
+
+	measure 'Ingresos AA' = COALESCE(CALCULATE([Ingresos Netos], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
+		formatString: #,##0
+		displayFolder: 02. Tiempo
+		lineageTag: c2e3c944-0332-4a0b-a9a3-e59a9eee0dad
+
+	measure 'Var Ingresos YoY %' = COALESCE(DIVIDE([Ingresos Netos] - [Ingresos AA], [Ingresos AA], 0), 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Tiempo
+		lineageTag: 8281820f-5e00-4322-a59b-7753a0719fcf
+
+	measure 'Utilidad AA' = COALESCE(CALCULATE([Utilidad Neta], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
+		formatString: #,##0
+		displayFolder: 02. Tiempo
+		lineageTag: 934eecab-1334-40c6-95a2-cce87bcc29a3
+
+	measure 'Var Utilidad YoY %' = COALESCE(DIVIDE([Utilidad Neta] - [Utilidad AA], [Utilidad AA], 0), 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Tiempo
+		lineageTag: a9d63904-222c-4e03-991b-239395dac4c9
+
+	measure 'Margen AA %' = COALESCE(CALCULATE([Margen Neto %], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
+		formatString: 0.0%
+		displayFolder: 02. Tiempo
+		lineageTag: 19b34582-ae5c-489a-88d1-537538bb5ce3
+
+	measure 'Var Margen YoY pts' = COALESCE([Margen Neto %] - [Margen AA %], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Tiempo
+		lineageTag: 35f9e636-1f9c-40d0-ace5-14e4af0f29ae
+
+	measure 'Descuento AA %' = COALESCE(CALCULATE([Descuento Promedio %], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
+		formatString: 0.0%
+		displayFolder: 02. Tiempo
+		lineageTag: ce561136-59b3-4b9e-9417-8b942fbd4dbe
+
+	measure 'Var Descuento YoY pts' = COALESCE([Descuento Promedio %] - [Descuento AA %], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Tiempo
+		lineageTag: 483a688e-da1b-4ca7-9b61-c59856942db2
+
+	measure 'Unidades AA' = COALESCE(CALCULATE([Unidades Vendidas], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
+		formatString: #,##0
+		displayFolder: 02. Tiempo
+		lineageTag: f6f0e968-1eed-4364-b6d0-31b2dfec67a3
+
+	measure 'Var Unidades YoY %' = COALESCE(DIVIDE([Unidades Vendidas] - [Unidades AA], [Unidades AA], 0), 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Tiempo
+		lineageTag: 39618859-4b52-40ec-93d6-c048b8239ea1
+
+	measure 'Clientes Activos' = COALESCE(CALCULATE(DISTINCTCOUNT(vw_ReporteImpacto360[Cliente]), vw_ReporteImpacto360[Cliente] <> "Cliente Pendiente"), 0)
+		formatString: #,##0
+		displayFolder: 03. Clientes
+		lineageTag: 408966ce-ac10-4f82-90dc-e571e941830e
+
+	measure 'Clientes Recurrentes' = COALESCE(COUNTROWS(FILTER(VALUES(vw_ReporteImpacto360[Cliente]), vw_ReporteImpacto360[Cliente] <> "Cliente Pendiente" && CALCULATE(DISTINCTCOUNT(vw_ReporteImpacto360[VentaID])) > 1)), 0)
+		formatString: #,##0
+		displayFolder: 03. Clientes
+		lineageTag: 9bbeaba0-5e54-49c3-a911-5a62c81b1a2a
+
+	measure 'Tasa Recurrencia %' = COALESCE(DIVIDE([Clientes Recurrentes], [Clientes Activos], 0), 0)
+		formatString: 0.0%
+		displayFolder: 03. Clientes
+		lineageTag: 82e0a3f6-bcea-47e4-904a-e37719f96638
+
+	measure 'Ticket Promedio Cliente' = COALESCE(DIVIDE([Ingresos Netos], [Clientes Activos], 0), 0)
+		formatString: #,##0
+		displayFolder: 03. Clientes
+		lineageTag: 1b3941a0-7538-4f5b-a55d-015cbb8815e4
+
+	measure 'Frecuencia Promedio' = COALESCE(DIVIDE([Pedidos Totales], [Clientes Activos], 0), 0)
+		formatString: 0.0
+		displayFolder: 03. Clientes
+		lineageTag: c70b9843-4e8b-4c0c-8566-001440036fe2
+
+	measure 'Ventas con Campaña' = COALESCE(CALCULATE([Ingresos Netos], vw_ReporteImpacto360[Descuento] > 0), 0)
+		formatString: #,##0
+		displayFolder: 03. Clientes
+		lineageTag: d8b03bfa-a442-403c-a00a-8ad6b22051ff
+
+	measure 'Participacion Campaña %' = COALESCE(DIVIDE([Ventas con Campaña], [Ingresos Netos], 0), 0)
+		formatString: 0.0%
+		displayFolder: 03. Clientes
+		lineageTag: 5325e2af-f2cd-4662-af96-d6e4bbe74406
+
+	measure 'Clientes Sin Asignar' = COALESCE(CALCULATE([Pedidos Totales], vw_ReporteImpacto360[Cliente] = "Cliente Pendiente"), 0)
+		formatString: #,##0
+		displayFolder: 03. Clientes
+		lineageTag: 9dede800-e484-4776-a723-d99571c1ff4b
+
+	measure 'Pct Sin Asignar %' = COALESCE(DIVIDE([Clientes Sin Asignar], [Pedidos Totales], 0), 0)
+		formatString: 0.0%
+		displayFolder: 03. Clientes
+		lineageTag: ddc42cf7-0c0a-4062-8bfb-b43137ce7cad
+
+	measure 'Pedidos Entregados' = COALESCE(CALCULATE([Pedidos Totales], vw_ReporteImpacto360[EstatusEntrega] = "Entregado"), 0)
+		formatString: #,##0
+		displayFolder: 04. Logística
+		lineageTag: 47ac42fd-603e-4149-a347-3ca07a1b3959
+
+	measure 'Tasa Entrega Exitosa %' = COALESCE(DIVIDE([Pedidos Entregados], [Pedidos Totales], 0), 0)
+		formatString: 0.0%
+		displayFolder: 04. Logística
+		lineageTag: 63ded10e-d74a-4b21-8d56-01f013247485
+
+	measure 'Pedidos Cancelados' = COALESCE(CALCULATE([Pedidos Totales], vw_ReporteImpacto360[EstatusEntrega] = "Cancelado"), 0)
+		formatString: #,##0
+		displayFolder: 04. Logística
+		lineageTag: 3cd83551-0d06-40f3-8814-02694a453cea
+
+	measure 'Impacto Cancelados' = COALESCE(CALCULATE([Ingresos Netos], vw_ReporteImpacto360[EstatusEntrega] = "Cancelado"), 0)
+		formatString: #,##0
+		displayFolder: 04. Logística
+		lineageTag: a26f69a4-67b2-4e46-9f10-bd979ee1f80a
+
+	measure 'Pedidos Devueltos' = COALESCE(CALCULATE([Pedidos Totales], vw_ReporteImpacto360[EstatusEntrega] = "Devuelto"), 0)
+		formatString: #,##0
+		displayFolder: 04. Logística
+		lineageTag: 9fbed2ec-e83a-44a8-8152-f41254dc6bb3
+
+	measure 'Impacto Devueltos' = COALESCE(CALCULATE([Ingresos Netos], vw_ReporteImpacto360[EstatusEntrega] = "Devuelto"), 0)
+		formatString: #,##0
+		displayFolder: 04. Logística
+		lineageTag: a2c24482-8867-4b94-86f2-d3224d3cb70b
+
+	measure 'Pedidos Averiados' = COALESCE(CALCULATE([Pedidos Totales], vw_ReporteImpacto360[EstatusEntrega] = "Producto Averiado"), 0)
+		formatString: #,##0
+		displayFolder: 04. Logística
+		lineageTag: 70ba2a1d-dc85-4a4c-9c9d-cb0c89f491b7
+
+	measure 'Impacto Averiados' = COALESCE(CALCULATE([Ingresos Netos], vw_ReporteImpacto360[EstatusEntrega] = "Producto Averiado"), 0)
+		formatString: #,##0
+		displayFolder: 04. Logística
+		lineageTag: 7c7ffa71-378e-4d96-b4cd-2a63a0368d02
+
+	measure 'Venta Perdida' = COALESCE([Impacto Cancelados] + [Impacto Devueltos] + [Impacto Averiados], 0)
+		formatString: #,##0
+		displayFolder: 04. Logística
+		lineageTag: 658d7431-5e58-40fd-8e8c-6c515e81aeb5
+
+	measure 'Ventas a Crédito' = COALESCE(CALCULATE([Ingresos Netos], vw_ReporteImpacto360[CondicionPago] <> "Contado"), 0)
+		formatString: #,##0
+		displayFolder: 04. Logística
+		lineageTag: 99b77813-8337-44c8-af1b-7bc6142e0919
+
+	measure 'Participacion Crédito %' = COALESCE(DIVIDE([Ventas a Crédito], [Ingresos Netos], 0), 0)
+		formatString: 0.0%
+		displayFolder: 04. Logística
+		lineageTag: 20e2d229-ad91-4260-8e3a-c2964a4ea06c
+
+	measure 'Stock Actual Total' = COALESCE(SUMX(SUMMARIZE(vw_ReporteImpacto360, vw_ReporteImpacto360[Producto], "StockMax", MAX(vw_ReporteImpacto360[StockActual])), [StockMax]), 0)
+		formatString: #,##0
+		displayFolder: 05. Inventario
+		lineageTag: ad8609f4-4316-4b7a-a344-0cb5a93a63c5
+
+	measure 'Productos Stock Critico' = COALESCE(COUNTROWS(FILTER(SUMMARIZE(vw_ReporteImpacto360, vw_ReporteImpacto360[Producto], "StockMax", MAX(vw_ReporteImpacto360[StockActual])), [StockMax] < 20)), 0)
+		formatString: #,##0
+		displayFolder: 05. Inventario
+		lineageTag: 262bc025-a420-4f0c-9526-207a450f3c31
+
+	measure 'SKUs Activos' = COALESCE(DISTINCTCOUNT(vw_ReporteImpacto360[Producto]), 0)
+		formatString: #,##0
+		displayFolder: 05. Inventario
+		lineageTag: c57ae2ff-49a9-4e85-b33e-70bed5b27314
+
+	measure 'Producto Estrella Nombre' = VAR _Top = TOPN(1, VALUES(vw_ReporteImpacto360[Producto]), [Ingresos Netos], DESC) RETURN COALESCE(MAXX(_Top, vw_ReporteImpacto360[Producto]), "N/A")
+		displayFolder: 05. Inventario
+		lineageTag: f0848dc3-963c-4d99-9819-1113215225cb
+
+	measure 'Producto Estrella Ventas' = VAR _Top = TOPN(1, VALUES(vw_ReporteImpacto360[Producto]), [Ingresos Netos], DESC) RETURN COALESCE(CALCULATE([Ingresos Netos], _Top), 0)
+		formatString: #,##0
+		displayFolder: 05. Inventario
+		lineageTag: f07da034-6bc7-43f4-b867-deb8c1f03caf
+
+	measure 'Semaforo Margen Zona' = VAR _M = [Margen Neto %] RETURN SWITCH(TRUE(), _M >= 0.225, "🟢 Óptimo", _M >= 0.20, "🟡 Alerta", "🔴 Riesgo")
+		displayFolder: 06. Semáforos
+		lineageTag: fc0fff96-2750-41fd-a165-6cfc73342df3
+
+	measure 'Semaforo Fidelidad Cliente' = VAR _F = SELECTEDVALUE(vw_ReporteImpacto360[FrecuenciaCompra], "Ocasional") RETURN SWITCH(_F, "VIP", "🟢 VIP", "Frecuente", "🟢 Frecuente", "Ocasional", "🟡 Ocasional", "🔴 Riesgo")
+		displayFolder: 06. Semáforos
+		lineageTag: 8440a884-c9d9-4f32-80b5-a11c24c2048b
+
+	measure 'Semaforo Cumplimiento Vendedor' = VAR _T = [Tasa Entrega Exitosa %] RETURN SWITCH(TRUE(), _T >= 0.95, "🟢 Cumple", _T >= 0.90, "🟡 Alerta", "🔴 Crítico")
+		displayFolder: 06. Semáforos
+		lineageTag: 3c34a64e-a52c-4ae5-9f80-54828ca45a0c
+
+	measure 'Semaforo Stock Producto' = VAR _S = [Stock Actual Total] RETURN SWITCH(TRUE(), _S < 20, "🔴 Crítico (<20)", _S <= 45, "🟡 Alerta (20-45)", "🟢 Óptimo (>45)")
+		displayFolder: 06. Semáforos
+		lineageTag: 8ee6051c-5680-4480-899a-4c69da3d83c7
+
+	measure 'HTML KPI P1 1 Ingresos Netos' =
+			VAR _Val = "RD$ " & FORMAT(DIVIDE([Ingresos Netos], 1000000, 0), "#,##0.0") & "M"
+			VAR _Sub = VAR _V = [Var Ingresos YoY %] VAR _Pos = _V >= 0 VAR _Bg = IF(_Pos, "#DCFCE7", "#FEE2E2") VAR _Col = IF(_Pos, "#166534", "#991B1B") VAR _Fl = IF(_Pos, "▲", "▼") RETURN "<span style='background:" & _Bg & ";color:" & _Col & ";font-weight:700;padding:1px 5px;border-radius:4px;'>" & FORMAT(_V, "+0.0%;-0.0%;0.0%") & " " & _Fl & "</span><span>vs AA</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #1E3A8A;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>💰</span><span>Ingresos Netos</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 07. KPIs HTML P1
+		lineageTag: dbc42306-2026-43d3-958c-a2fbe635477e
+
+	measure 'HTML KPI P1 2 Utilidad Neta' =
+			VAR _Val = "RD$ " & FORMAT(DIVIDE([Utilidad Neta], 1000000, 0), "#,##0.0") & "M"
+			VAR _Sub = VAR _V = [Var Utilidad YoY %] VAR _Pos = _V >= 0 VAR _Bg = IF(_Pos, "#DCFCE7", "#FEE2E2") VAR _Col = IF(_Pos, "#166534", "#991B1B") VAR _Fl = IF(_Pos, "▲", "▼") RETURN "<span style='background:" & _Bg & ";color:" & _Col & ";font-weight:700;padding:1px 5px;border-radius:4px;'>" & FORMAT(_V, "+0.0%;-0.0%;0.0%") & " " & _Fl & "</span><span>vs AA</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #0EA5E9;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>📈</span><span>Utilidad Neta</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 07. KPIs HTML P1
+		lineageTag: e0131368-604c-4fff-ba60-9549a16f7b7d
+
+	measure 'HTML KPI P1 3 Margen Neto' =
+			VAR _Val = FORMAT([Margen Neto %], "0.0%")
+			VAR _Sub = VAR _V = [Var Margen YoY pts] VAR _Pos = _V >= 0 VAR _Bg = IF(_Pos, "#DCFCE7", "#FEE2E2") VAR _Col = IF(_Pos, "#166534", "#991B1B") VAR _Fl = IF(_Pos, "▲", "▼") RETURN "<span style='background:" & _Bg & ";color:" & _Col & ";font-weight:700;padding:1px 5px;border-radius:4px;'>" & FORMAT(_V, "+0.0%;-0.0%;0.0%") & " " & _Fl & "</span><span>vs AA</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #10B981;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>🎯</span><span>Margen Neto %</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 07. KPIs HTML P1
+		lineageTag: 85d7a80c-2f24-46a4-b4c1-2fb9c1bacfab
+
+	measure 'HTML KPI P1 4 Descuento Promedio' =
+			VAR _Val = FORMAT([Descuento Promedio %], "0.0%")
+			VAR _Sub = VAR _V = [Var Descuento YoY pts] VAR _Mej = _V <= 0 VAR _Bg = IF(_Mej, "#DCFCE7", "#FEE2E2") VAR _Col = IF(_Mej, "#166534", "#991B1B") VAR _Fl = IF(_V >= 0, "▲", "▼") RETURN "<span style='background:" & _Bg & ";color:" & _Col & ";font-weight:700;padding:1px 5px;border-radius:4px;'>" & FORMAT(_V, "+0.0%;-0.0%;0.0%") & " " & _Fl & "</span><span>" & IF(_Mej, "Mejora", "Alza") & "</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #F59E0B;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>🏷️</span><span>Descuento Promedio</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 07. KPIs HTML P1
+		lineageTag: dba7663e-90e8-4562-93d9-fabdf641a71e
+
+	measure 'HTML KPI P1 5 Pedidos Totales' =
+			VAR _Val = FORMAT([Pedidos Totales], "#,##0")
+			VAR _Sub = "<span>" & FORMAT([Tasa Entrega Exitosa %], "0.0%") & " Entregados</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #6366F1;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>📦</span><span>Pedidos Totales</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 07. KPIs HTML P1
+		lineageTag: fe0091d7-7036-47eb-af17-82bc258f6011
+
+	measure 'HTML KPI P2 1 Clientes Activos' =
+			VAR _Val = FORMAT([Clientes Activos], "#,##0")
+			VAR _Sub = "<span>" & FORMAT(1 - [Pct Sin Asignar %], "0.0%") & " Cartera total</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #1E3A8A;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>👥</span><span>Clientes Activos</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 08. KPIs HTML P2
+		lineageTag: 44d07f0f-d51f-4882-995f-9f99194f1cc0
+
+	measure 'HTML KPI P2 2 Tasa Recurrencia' =
+			VAR _Val = FORMAT([Tasa Recurrencia %], "0.0%")
+			VAR _Sub = "<span style='background:#DCFCE7;color:#166534;font-weight:700;padding:1px 5px;border-radius:4px;'>" & FORMAT([Clientes Recurrentes], "#,##0") & " ▲</span><span>Recurrentes</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #10B981;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>🔄</span><span>Tasa Recurrencia</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 08. KPIs HTML P2
+		lineageTag: c21b1fdb-e3a7-4652-9ebe-1496bbf49984
+
+	measure 'HTML KPI P2 3 Ticket Promedio' =
+			VAR _Val = "RD$ " & FORMAT(DIVIDE([Ticket Promedio Cliente], 1000, 0), "#,##0.0") & "K"
+			VAR _Sub = "<span style='background:#DCFCE7;color:#166534;font-weight:700;padding:1px 5px;border-radius:4px;'>" & FORMAT([Frecuencia Promedio], "0.0") & "x</span><span>Frecuencia</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #0EA5E9;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>💎</span><span>Ticket Promedio (LTV)</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 08. KPIs HTML P2
+		lineageTag: 7e1e2b09-9a97-4acd-8f35-8354d7afbc9c
+
+	measure 'HTML KPI P2 4 Impacto Campañas' =
+			VAR _Val = "RD$ " & FORMAT(DIVIDE([Ventas con Campaña], 1000000, 0), "#,##0.0") & "M"
+			VAR _Sub = "<span>" & FORMAT([Participacion Campaña %], "0.0%") & " Venta total</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #8B5CF6;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>🎯</span><span>Impacto Campañas (Desc.)</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 08. KPIs HTML P2
+		lineageTag: 7ba9c214-feda-44f9-a673-912bb53dc46b
+
+	measure 'HTML KPI P2 5 Sin Asignar' =
+			VAR _Val = FORMAT([Clientes Sin Asignar], "#,##0")
+			VAR _Sub = "<span style='background:#FEE2E2;color:#991B1B;font-weight:700;padding:1px 5px;border-radius:4px;'>" & FORMAT([Pct Sin Asignar %], "0.0%") & " Riesgo</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #EF4444;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>⚠️</span><span>Sin Compras / Pendiente</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#EF4444;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 08. KPIs HTML P2
+		lineageTag: 96380712-8819-4873-8fcf-94b79cad0b9d
+
+	measure 'HTML KPI P3 1 Entrega Exitosa' =
+			VAR _Val = FORMAT([Tasa Entrega Exitosa %], "0.0%")
+			VAR _Sub = "<span>" & FORMAT([Pedidos Entregados], "#,##0") & " Pedidos Entregados</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #10B981;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>✅</span><span>Tasa Entrega Exitosa</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 09. KPIs HTML P3
+		lineageTag: 67af6602-6de4-46ee-9b99-892135bf1afd
+
+	measure 'HTML KPI P3 2 Pedidos Cancelados' =
+			VAR _Val = FORMAT([Pedidos Cancelados], "#,##0")
+			VAR _Sub = "<span style='background:#EF4444;color:#FFFFFF;font-weight:700;padding:1px 6px;border-radius:4px;'>-RD$ " & FORMAT(DIVIDE([Impacto Cancelados], 1000000, 0), "#,##0.0") & "M Impacto</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #EF4444;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>❌</span><span>Pedidos Cancelados</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#EF4444;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 09. KPIs HTML P3
+		lineageTag: 2c7ff4ed-d061-437e-bf24-d9b5e7d1cb2e
+
+	measure 'HTML KPI P3 3 Pedidos Devueltos' =
+			VAR _Val = FORMAT([Pedidos Devueltos], "#,##0")
+			VAR _Sub = "<span style='background:#F59E0B;color:#FFFFFF;font-weight:700;padding:1px 6px;border-radius:4px;'>-RD$ " & FORMAT(DIVIDE([Impacto Devueltos], 1000000, 0), "#,##0.0") & "M Impacto</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #F59E0B;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>↩️</span><span>Pedidos Devueltos</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#D97706;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 09. KPIs HTML P3
+		lineageTag: 3f33a7fe-abde-4e38-859c-e703841f5529
+
+	measure 'HTML KPI P3 4 Producto Averiado' =
+			VAR _Val = FORMAT([Pedidos Averiados], "#,##0")
+			VAR _Sub = "<span style='background:#F97316;color:#FFFFFF;font-weight:700;padding:1px 6px;border-radius:4px;'>-RD$ " & FORMAT(DIVIDE([Impacto Averiados], 1000000, 0), "#,##0.0") & "M Impacto</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #F97316;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>⚠️</span><span>Producto Averiado</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#EA580C;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 09. KPIs HTML P3
+		lineageTag: 6bbb504d-22e1-4388-963d-1536b2623f67
+
+	measure 'HTML KPI P3 5 Ventas Credito' =
+			VAR _Val = FORMAT([Participacion Crédito %], "0.0%")
+			VAR _Sub = "<span>RD$ " & FORMAT(DIVIDE([Ventas a Crédito], 1000000, 0), "#,##0.0") & "M Cartera</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #1E3A8A;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>💳</span><span>Ventas a Crédito</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 09. KPIs HTML P3
+		lineageTag: c55f748c-c490-4fbc-811a-25b7b7d4f21a
+
+	measure 'HTML KPI P4 1 Unidades Vendidas' =
+			VAR _Val = FORMAT([Unidades Vendidas], "#,##0")
+			VAR _Sub = VAR _V = [Var Unidades YoY %] VAR _Pos = _V >= 0 VAR _Bg = IF(_Pos, "#DCFCE7", "#FEE2E2") VAR _Col = IF(_Pos, "#166534", "#991B1B") VAR _Fl = IF(_Pos, "▲", "▼") RETURN "<span style='background:" & _Bg & ";color:" & _Col & ";font-weight:700;padding:1px 5px;border-radius:4px;'>" & FORMAT(_V, "+0.0%;-0.0%;0.0%") & " " & _Fl & " vs AA</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #1E3A8A;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>📦</span><span>Unidades Vendidas</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 10. KPIs HTML P4
+		lineageTag: 7272507f-29e4-4942-9212-6aaf00cca9d2
+
+	measure 'HTML KPI P4 2 Costo Total' =
+			VAR _Val = "RD$ " & FORMAT(DIVIDE([Costo Total], 1000000, 0), "#,##0.0") & "M"
+			VAR _Sub = "<span>" & FORMAT(DIVIDE([Costo Total], [Ingresos Netos], 0), "0.0%") & " Venta Total</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #0EA5E9;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>💸</span><span>Costo Total Mercancía</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 10. KPIs HTML P4
+		lineageTag: 7868e41b-8d17-49b3-9338-f847f0724cbd
+
+	measure 'HTML KPI P4 3 Producto Estrella' =
+			VAR _Val = [Producto Estrella Nombre]
+			VAR _Sub = "<span>RD$ " & FORMAT(DIVIDE([Producto Estrella Ventas], 1000000, 0), "#,##0.0") & "M Ventas</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #F59E0B;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>🏆</span><span>Producto Estrella</span></div>"
+			& "<div style='font-size:14px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 10. KPIs HTML P4
+		lineageTag: 5d12f963-4004-47bd-a228-8cf23c53dd1d
+
+	measure 'HTML KPI P4 4 Stock Actual Total' =
+			VAR _Val = FORMAT([Stock Actual Total], "#,##0") & " Unds"
+			VAR _Sub = "<span>" & FORMAT([SKUs Activos], "#,##0") & " SKUs Activos</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #10B981;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>🏭</span><span>Stock Actual Total</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 10. KPIs HTML P4
+		lineageTag: 78928b3a-7904-45c4-91c0-797623b856da
+
+	measure 'HTML KPI P4 5 Stock Critico' =
+			VAR _Val = FORMAT([Productos Stock Critico], "#,##0") & " Productos"
+			VAR _Sub = "<span style='background:#FEE2E2;color:#991B1B;font-weight:700;padding:1px 5px;border-radius:4px;'>< 20 Unds Crítico</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #EF4444;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>🚨</span><span>Alertas Stock Crítico</span></div>"
+			& "<div style='font-size:18px;font-weight:800;color:#EF4444;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div>"
+			& "</div>"
+		displayFolder: 10. KPIs HTML P4
+		lineageTag: 33aaaa7b-144e-44d2-a8e9-a9053ed71038
+
+	measure 'HTML Tooltip 01 Evolucion Mensual' =
+			VAR _Mes = SELECTEDVALUE(Dim_Calendario[Mes], "Periodo")
+			VAR _Anio = SELECTEDVALUE(Dim_Calendario[Anio], "")
+			VAR _Ing = COALESCE([Ingresos Netos], 0)
+			VAR _Uti = COALESCE([Utilidad Neta], 0)
+			VAR _Cos = COALESCE([Costo Total], 0)
+			VAR _Mrg = COALESCE([Margen Neto %], 0)
+			VAR _Ped = COALESCE([Pedidos Totales], 0)
+			VAR _Tkt = DIVIDE(_Ing, _Ped, 0)
+			VAR _CosPct = MIN(100, MAX(0, ROUND(DIVIDE(_Cos, _Ing, 0) * 100, 0)))
+			VAR _UtiPct = MIN(100, MAX(0, ROUND(_Mrg * 100, 0)))
+			VAR _Col = IF(_Mrg >= 0.30, "#10B981", IF(_Mrg >= 0.22, "#F59E0B", "#EF4444"))
+			VAR _Est = IF(_Mrg >= 0.30, "🟢 Rentabilidad Óptima", IF(_Mrg >= 0.22, "🟡 Margen Moderado", "🔴 Presión en Margen"))
+			VAR _Nar = IF(_Mrg >= 0.30, "Excelente conversión a utilidad neta (" & FORMAT(_Mrg, "0.0%") & ") con " & FORMAT(_Ped, "#,##0") & " pedidos facturados.", "Margen en " & FORMAT(_Mrg, "0.0%") & "; revisar descuentos y mix de productos de alto costo.")
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#0F172A;color:#F8FAFC;border:2px solid " & _Col & ";border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:8px;'>"
+			& "<div style='font-size:16px;font-weight:800;color:#FFFFFF;'>📈 " & _Mes & " " & _Anio & "</div>"
+			& "<span style='background:#1E293B;color:" & _Col & ";border:1px solid " & _Col & ";font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;'>" & _Est & "</span></div>"
+			& "<div style='display:flex;gap:8px;margin-top:8px;'>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #38BDF8;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💰 INGRESOS</div><div style='font-size:19px;font-weight:800;color:#FFFFFF;'>RD$ " & FORMAT(_Ing / 1000000, "#,##0.0") & "M</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid " & _Col & ";'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💵 UTILIDAD</div><div style='font-size:19px;font-weight:800;color:" & _Col & ";'>RD$ " & FORMAT(_Uti / 1000000, "#,##0.0") & "M</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #A78BFA;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>🧾 TICKET/PED.</div><div style='font-size:19px;font-weight:800;color:#E2E8F0;'>RD$ " & FORMAT(_Tkt / 1000, "#,##0") & "K</div></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:9px 12px;margin-top:8px;'>"
+			& "<div style='font-size:11px;font-weight:700;color:#CBD5E1;margin-bottom:6px;'>Estructura Financiera del Periodo (% sobre Ingresos)</div>"
+			& "<svg width='100%' height='66' viewBox='0 0 400 66'>"
+			& "<text x='0' y='13' fill='#CBD5E1' font-size='11' font-weight='700'>Ingresos</text><rect x='70' y='3' width='260' height='12' rx='6' fill='#38BDF8'/><text x='338' y='13' fill='#FFFFFF' font-size='11' font-weight='800'>100%</text>"
+			& "<text x='0' y='36' fill='#CBD5E1' font-size='11' font-weight='700'>Costos</text><rect x='70' y='26' width='260' height='12' rx='6' fill='#0F172A'/><rect x='70' y='26' width='" & ROUND(_CosPct * 2.6, 0) & "' height='12' rx='6' fill='#F59E0B'/><text x='338' y='36' fill='#F59E0B' font-size='11' font-weight='800'>" & _CosPct & "%</text>"
+			& "<text x='0' y='59' fill='#CBD5E1' font-size='11' font-weight='700'>Utilidad</text><rect x='70' y='49' width='260' height='12' rx='6' fill='#0F172A'/><rect x='70' y='49' width='" & ROUND(_UtiPct * 2.6, 0) & "' height='12' rx='6' fill='" & _Col & "'/><text x='338' y='59' fill='" & _Col & "' font-size='11' font-weight='800'>" & FORMAT(_Mrg, "0.0%") & "</text></svg></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#E2E8F0;line-height:1.35;border-left:4px solid " & _Col & ";'>💡 <b>Insight:</b> " & _Nar & "</div></div>"
+		displayFolder: 07. Tooltips Storytelling
+		lineageTag: a9ea96cd-b700-5c54-9aae-748f3b6d6812
+
+	measure 'HTML Tooltip 02 Categoria Rentabilidad' =
+			VAR _Cat = SELECTEDVALUE(vw_ReporteImpacto360[Categoria], "Categoría")
+			VAR _Ing = COALESCE([Ingresos Netos], 0)
+			VAR _Tot = COALESCE(CALCULATE([Ingresos Netos], ALL(vw_ReporteImpacto360[Categoria])), 1)
+			VAR _Part = DIVIDE(_Ing, _Tot, 0)
+			VAR _Mrg = COALESCE([Margen Neto %], 0)
+			VAR _Stk = COALESCE([Stock Actual Total], 0)
+			VAR _PartPct = MIN(100, MAX(0, ROUND(_Part * 100, 0)))
+			VAR _MrgPct = MIN(100, MAX(0, ROUND(_Mrg * 100, 0)))
+			VAR _Dash = ROUND(_PartPct * 1.88, 1)
+			VAR _Col = IF(_Mrg >= 0.30, "#10B981", IF(_Mrg >= 0.22, "#F59E0B", "#EF4444"))
+			VAR _Est = IF(_Mrg >= 0.30, "🟢 Categoría Estrella", IF(_Mrg >= 0.22, "🟡 Estable", "🔴 Revisar Costos"))
+			VAR _Nar = "Aporta " & FORMAT(_Part, "0.0%") & " de los ingresos totales con margen de " & FORMAT(_Mrg, "0.0%") & " y " & FORMAT(_Stk, "#,##0") & " uds en inventario."
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#0F172A;color:#F8FAFC;border:2px solid " & _Col & ";border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:8px;'>"
+			& "<div style='font-size:16px;font-weight:800;color:#FFFFFF;'>📦 " & _Cat & "</div>"
+			& "<span style='background:#1E293B;color:" & _Col & ";border:1px solid " & _Col & ";font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;'>" & _Est & "</span></div>"
+			& "<div style='display:flex;gap:8px;margin-top:8px;'>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #38BDF8;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💰 INGRESOS</div><div style='font-size:19px;font-weight:800;color:#FFFFFF;'>RD$ " & FORMAT(_Ing / 1000000, "#,##0.0") & "M</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid " & _Col & ";'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>📊 MARGEN</div><div style='font-size:19px;font-weight:800;color:" & _Col & ";'>" & FORMAT(_Mrg, "0.0%") & "</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #F59E0B;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>📦 STOCK</div><div style='font-size:19px;font-weight:800;color:#FDE68A;'>" & FORMAT(_Stk, "#,##0") & "</div></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 12px;margin-top:8px;display:flex;align-items:center;gap:14px;'>"
+			& "<svg width='74' height='74' viewBox='0 0 80 80'><circle cx='40' cy='40' r='30' fill='none' stroke='#0F172A' stroke-width='10'/><circle cx='40' cy='40' r='30' fill='none' stroke='#38BDF8' stroke-width='10' stroke-dasharray='" & _Dash & " 188.5' transform='rotate(-90 40 40)'/><text x='40' y='44' text-anchor='middle' fill='#FFFFFF' font-size='14' font-weight='800'>" & _PartPct & "%</text></svg>"
+			& "<div style='flex:1;'><div style='font-size:11px;font-weight:700;color:#CBD5E1;margin-bottom:5px;'>Margen vs Meta (30%) y Peso Cartera</div>"
+			& "<svg width='100%' height='44' viewBox='0 0 280 44'>"
+			& "<text x='0' y='12' fill='#94A3B8' font-size='10.5' font-weight='700'>Margen</text><rect x='55' y='2' width='175' height='11' rx='5' fill='#0F172A'/><rect x='55' y='2' width='" & ROUND(_MrgPct * 1.75, 0) & "' height='11' rx='5' fill='" & _Col & "'/><line x1='107' y1='0' x2='107' y2='15' stroke='#FFFFFF' stroke-width='1.5' stroke-dasharray='2,2'/><text x='236' y='12' fill='" & _Col & "' font-size='10.5' font-weight='800'>" & FORMAT(_Mrg, "0.0%") & "</text>"
+			& "<text x='0' y='35' fill='#94A3B8' font-size='10.5' font-weight='700'>Peso %</text><rect x='55' y='25' width='175' height='11' rx='5' fill='#0F172A'/><rect x='55' y='25' width='" & ROUND(_PartPct * 1.75, 0) & "' height='11' rx='5' fill='#38BDF8'/><text x='236' y='35' fill='#38BDF8' font-size='10.5' font-weight='800'>" & FORMAT(_Part, "0.0%") & "</text></svg></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#E2E8F0;line-height:1.35;border-left:4px solid " & _Col & ";'>💡 <b>Storytelling:</b> " & _Nar & "</div></div>"
+		displayFolder: 07. Tooltips Storytelling
+		lineageTag: 5218c9b7-177c-5b95-a6ca-2ddd61242d97
+
+	measure 'HTML Tooltip 03 Segmento Cliente RFM' =
+			VAR _Seg = SELECTEDVALUE(vw_ReporteImpacto360[TipoCliente], "Segmento")
+			VAR _Ing = COALESCE([Ingresos Netos], 0)
+			VAR _Tot = COALESCE(CALCULATE([Ingresos Netos], ALL(vw_ReporteImpacto360[TipoCliente])), 1)
+			VAR _Part = DIVIDE(_Ing, _Tot, 0)
+			VAR _Tkt = COALESCE([Ticket Promedio Cliente], 0)
+			VAR _Frc = COALESCE([Frecuencia Promedio], 0)
+			VAR _Cli = COALESCE([Clientes Activos], 0)
+			VAR _Cuad = SWITCH(TRUE(), _Tkt >= 650000 && _Frc >= 2.5, "🟢 Campeón / VIP", _Tkt >= 650000 && _Frc < 2.5, "🔵 Alto Valor / Baja Frec.", _Tkt < 650000 && _Frc >= 2.5, "🟡 Frecuente / Ticket Bajo", "🔴 En Desarrollo")
+			VAR _Col = SWITCH(TRUE(), _Tkt >= 650000 && _Frc >= 2.5, "#10B981", _Tkt >= 650000 && _Frc < 2.5, "#38BDF8", _Tkt < 650000 && _Frc >= 2.5, "#F59E0B", "#EF4444")
+			VAR _Acc = SWITCH(TRUE(), _Tkt >= 650000 && _Frc >= 2.5, "Blindar cuentas clave con beneficios VIP y atención ejecutiva.", _Tkt >= 650000 && _Frc < 2.5, "Aumentar recurrencia con contratos marco y seguimiento trimestral.", _Tkt < 650000 && _Frc >= 2.5, "Aplicar bundles y cross-selling para elevar el ticket promedio.", "Activar campañas de reactivación y ofertas de entrada.")
+			VAR _DotX = MIN(150, MAX(14, ROUND(DIVIDE(_Tkt, 2400000, 0) * 140 + 10, 0)))
+			VAR _DotY = MIN(62, MAX(10, ROUND(66 - (DIVIDE(_Frc, 6.5, 0) * 58), 0)))
+			VAR _PartPct = MIN(100, MAX(0, ROUND(_Part * 100, 0)))
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#0F172A;color:#F8FAFC;border:2px solid " & _Col & ";border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:8px;'>"
+			& "<div style='font-size:16px;font-weight:800;color:#FFFFFF;'>🎯 " & _Seg & " (" & FORMAT(_Cli, "#,##0") & " cli.)</div>"
+			& "<span style='background:#1E293B;color:" & _Col & ";border:1px solid " & _Col & ";font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;'>" & _Cuad & "</span></div>"
+			& "<div style='display:flex;gap:8px;margin-top:8px;'>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #38BDF8;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💳 TICKET/CLI.</div><div style='font-size:18px;font-weight:800;color:#FFFFFF;'>RD$ " & FORMAT(_Tkt / 1000, "#,##0") & "K</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid " & _Col & ";'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>🔁 FRECUENCIA</div><div style='font-size:18px;font-weight:800;color:" & _Col & ";'>" & FORMAT(_Frc, "0.00") & " ped.</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #A78BFA;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💰 INGRESOS</div><div style='font-size:18px;font-weight:800;color:#E2E8F0;'>RD$ " & FORMAT(_Ing / 1000000, "#,##0.0") & "M</div></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 12px;margin-top:8px;display:flex;align-items:center;gap:14px;'>"
+			& "<svg width='162' height='72' viewBox='0 0 162 72'><rect x='4' y='4' width='154' height='64' rx='6' fill='#0F172A' stroke='#334155'/><line x1='52' y1='4' x2='52' y2='68' stroke='#475569' stroke-dasharray='3,3'/><line x1='4' y1='44' x2='158' y2='44' stroke='#475569' stroke-dasharray='3,3'/><text x='110' y='16' fill='#10B981' font-size='8.5' font-weight='700'>VIP</text><text x='10' y='16' fill='#F59E0B' font-size='8.5' font-weight='700'>Frec.</text><text x='10' y='63' fill='#EF4444' font-size='8.5' font-weight='700'>Desarr.</text><text x='102' y='63' fill='#38BDF8' font-size='8.5' font-weight='700'>Alto Val.</text><circle cx='" & _DotX & "' cy='" & _DotY & "' r='7' fill='" & _Col & "' stroke='#FFFFFF' stroke-width='2'/></svg>"
+			& "<div style='flex:1;'><div style='font-size:11.5px;font-weight:700;color:#CBD5E1;margin-bottom:4px;'>Peso en Cartera Total</div><div style='font-size:22px;font-weight:800;color:" & _Col & ";'>" & FORMAT(_Part, "0.0%") & "</div>"
+			& "<svg width='100%' height='10' style='margin-top:4px;'><rect width='100%' height='10' rx='5' fill='#0F172A'/><rect width='" & _PartPct & "%' height='10' rx='5' fill='" & _Col & "'/></svg></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#E2E8F0;line-height:1.35;border-left:4px solid " & _Col & ";'>🚀 <b>Acción RFM:</b> " & _Acc & "</div></div>"
+		displayFolder: 07. Tooltips Storytelling
+		lineageTag: 7c1008af-fe85-5db7-a5fc-95160eb37e81
+
+	measure 'HTML Tooltip 04 Zona Supervision' =
+			VAR _Zon = COALESCE(SELECTEDVALUE(vw_ReporteImpacto360[Vendedor]), SELECTEDVALUE(vw_ReporteImpacto360[Supervisor]), SELECTEDVALUE(vw_ReporteImpacto360[Zona]), "Equipo Comercial")
+			VAR _Ing = COALESCE([Ingresos Netos], 0)
+			VAR _Tasa = COALESCE([Tasa Entrega Exitosa %], 0)
+			VAR _Ped = COALESCE([Pedidos Totales], 0)
+			VAR _Ent = COALESCE([Pedidos Entregados], 0)
+			VAR _Inc = MAX(0, _Ped - _Ent)
+			VAR _Mrg = COALESCE([Margen Neto %], 0)
+			VAR _TasaPct = MIN(100, MAX(0, ROUND(_Tasa * 100, 0)))
+			VAR _Arc = ROUND(_TasaPct * 1.26, 1)
+			VAR _Col = IF(_Tasa >= 0.92, "#10B981", IF(_Tasa >= 0.88, "#F59E0B", "#EF4444"))
+			VAR _Est = IF(_Tasa >= 0.92, "🟢 SLA Óptimo", IF(_Tasa >= 0.88, "🟡 Seguimiento", "🔴 Alerta SLA"))
+			VAR _Nar = IF(_Tasa >= 0.92, "Cumplimiento superior al objetivo (" & FORMAT(_Ent, "#,##0") & " entregas exitosas).", "Atender " & FORMAT(_Inc, "#,##0") & " incidencias registradas para elevar el nivel de servicio.")
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#0F172A;color:#F8FAFC;border:2px solid " & _Col & ";border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:8px;'>"
+			& "<div style='font-size:15.5px;font-weight:800;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:270px;'>🗺️ " & _Zon & "</div>"
+			& "<span style='background:#1E293B;color:" & _Col & ";border:1px solid " & _Col & ";font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;'>" & _Est & "</span></div>"
+			& "<div style='display:flex;gap:8px;margin-top:8px;'>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #38BDF8;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💰 INGRESOS</div><div style='font-size:19px;font-weight:800;color:#FFFFFF;'>RD$ " & FORMAT(_Ing / 1000000, "#,##0.0") & "M</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #A78BFA;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>📊 MARGEN</div><div style='font-size:19px;font-weight:800;color:#E2E8F0;'>" & FORMAT(_Mrg, "0.0%") & "</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid " & _Col & ";'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>🧾 PEDIDOS</div><div style='font-size:19px;font-weight:800;color:" & _Col & ";'>" & FORMAT(_Ped, "#,##0") & "</div></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 12px;margin-top:8px;display:flex;align-items:center;gap:14px;'>"
+			& "<svg width='110' height='66' viewBox='0 0 110 66'><path d='M 15 58 A 40 40 0 0 1 95 58' fill='none' stroke='#0F172A' stroke-width='11' stroke-linecap='round'/><path d='M 15 58 A 40 40 0 0 1 95 58' fill='none' stroke='" & _Col & "' stroke-width='11' stroke-linecap='round' stroke-dasharray='" & _Arc & " 130'/><text x='55' y='54' text-anchor='middle' fill='#FFFFFF' font-size='15' font-weight='800'>" & FORMAT(_Tasa, "0.0%") & "</text></svg>"
+			& "<div style='flex:1;'><div style='font-size:11.5px;font-weight:700;color:#CBD5E1;margin-bottom:6px;'>Desglose de Cumplimiento</div>"
+			& "<div style='display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;'><span style='color:#10B981;font-weight:700;'>✅ Entregados</span><span style='font-weight:800;color:#FFFFFF;'>" & FORMAT(_Ent, "#,##0") & "</span></div>"
+			& "<div style='display:flex;justify-content:space-between;font-size:12px;'><span style='color:#EF4444;font-weight:700;'>⚠️ Incidencias</span><span style='font-weight:800;color:#F87171;'>" & FORMAT(_Inc, "#,##0") & "</span></div></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#E2E8F0;line-height:1.35;border-left:4px solid " & _Col & ";'>💡 <b>Gestión:</b> " & _Nar & "</div></div>"
+		displayFolder: 07. Tooltips Storytelling
+		lineageTag: d0cb5535-ee79-51da-ab8d-74d9b8f2b096
+
+	measure 'HTML Tooltip 05 Campanas Descuento' =
+			VAR _Niv = SELECTEDVALUE(vw_ReporteImpacto360[NivelDescuento], "Nivel de Descuento")
+			VAR _Ing = COALESCE([Ingresos Netos], 0)
+			VAR _Uti = COALESCE([Utilidad Neta], 0)
+			VAR _Mrg = COALESCE([Margen Neto %], 0)
+			VAR _Desc = COALESCE([Descuento Promedio %], 0)
+			VAR _Ped = COALESCE([Pedidos Totales], 0)
+			VAR _MrgPct = MIN(100, MAX(0, ROUND(_Mrg * 100, 0)))
+			VAR _DescPct = MIN(100, MAX(0, ROUND(_Desc * 100, 0)))
+			VAR _Col = IF(_Mrg >= 0.30, "#10B981", IF(_Mrg >= 0.22, "#F59E0B", "#EF4444"))
+			VAR _Est = IF(_Mrg >= 0.30, "🟢 Descuento Rentable", IF(_Mrg >= 0.22, "🟡 Margen Ajustado", "🔴 Erosión de Margen"))
+			VAR _Nar = IF(_Mrg >= 0.30, "Nivel de descuento saludable: impulsa volumen manteniendo margen >30%.", "Evaluar límite de descuento para proteger la utilidad neta.")
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#0F172A;color:#F8FAFC;border:2px solid " & _Col & ";border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:8px;'>"
+			& "<div style='font-size:16px;font-weight:800;color:#FFFFFF;'>🏷️ " & _Niv & "</div>"
+			& "<span style='background:#1E293B;color:" & _Col & ";border:1px solid " & _Col & ";font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;'>" & _Est & "</span></div>"
+			& "<div style='display:flex;gap:8px;margin-top:8px;'>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #38BDF8;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💰 INGRESOS</div><div style='font-size:19px;font-weight:800;color:#FFFFFF;'>RD$ " & FORMAT(_Ing / 1000000, "#,##0.0") & "M</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid " & _Col & ";'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💵 UTILIDAD</div><div style='font-size:19px;font-weight:800;color:" & _Col & ";'>RD$ " & FORMAT(_Uti / 1000000, "#,##0.0") & "M</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #F59E0B;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>🧾 PEDIDOS</div><div style='font-size:19px;font-weight:800;color:#FDE68A;'>" & FORMAT(_Ped, "#,##0") & "</div></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:9px 12px;margin-top:8px;'>"
+			& "<div style='font-size:11px;font-weight:700;color:#CBD5E1;margin-bottom:6px;'>Comparativa: Margen Neto % vs Descuento Promedio % (Meta 30%)</div>"
+			& "<svg width='100%' height='48' viewBox='0 0 400 48'>"
+			& "<text x='0' y='14' fill='#CBD5E1' font-size='11' font-weight='700'>Margen %</text><rect x='78' y='4' width='250' height='12' rx='6' fill='#0F172A'/><rect x='78' y='4' width='" & ROUND(_MrgPct * 2.5, 0) & "' height='12' rx='6' fill='" & _Col & "'/><line x1='153' y1='1' x2='153' y2='45' stroke='#FFFFFF' stroke-width='1.5' stroke-dasharray='3,2'/><text x='336' y='14' fill='" & _Col & "' font-size='11.5' font-weight='800'>" & FORMAT(_Mrg, "0.0%") & "</text>"
+			& "<text x='0' y='38' fill='#CBD5E1' font-size='11' font-weight='700'>Desc. %</text><rect x='78' y='28' width='250' height='12' rx='6' fill='#0F172A'/><rect x='78' y='28' width='" & ROUND(_DescPct * 2.5, 0) & "' height='12' rx='6' fill='#F59E0B'/><text x='336' y='38' fill='#F59E0B' font-size='11.5' font-weight='800'>" & FORMAT(_Desc, "0.0%") & "</text></svg></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#E2E8F0;line-height:1.35;border-left:4px solid " & _Col & ";'>💡 <b>Pricing:</b> " & _Nar & "</div></div>"
+		displayFolder: 07. Tooltips Storytelling
+		lineageTag: f9f5bea9-d1ac-5af4-b588-532c1d3014d0
+
+	measure 'HTML Tooltip 06 Cliente VIP Cartera' =
+			VAR _Cli = SELECTEDVALUE(vw_ReporteImpacto360[Cliente], "Cliente")
+			VAR _Tip = SELECTEDVALUE(vw_ReporteImpacto360[TipoCliente], "")
+			VAR _Ciu = SELECTEDVALUE(vw_ReporteImpacto360[Ciudad], "")
+			VAR _Ing = COALESCE([Ingresos Netos], 0)
+			VAR _Uti = COALESCE([Utilidad Neta], 0)
+			VAR _Mrg = COALESCE([Margen Neto %], 0)
+			VAR _Ped = COALESCE([Pedidos Totales], 0)
+			VAR _Fid = COALESCE([Semaforo Fidelidad Cliente], "🟡 Ocasional")
+			VAR _Col = IF(CONTAINSSTRING(_Fid, "VIP") || CONTAINSSTRING(_Fid, "Frecuente"), "#10B981", IF(CONTAINSSTRING(_Fid, "Ocasional"), "#F59E0B", "#EF4444"))
+			VAR _MrgPct = MIN(100, MAX(0, ROUND(_Mrg * 100, 0)))
+			VAR _Dash = ROUND(_MrgPct * 1.88, 1)
+			VAR _PedPct = MIN(100, MAX(10, ROUND(DIVIDE(_Ped, 6, 0) * 100, 0)))
+			VAR _ValPct = MIN(100, MAX(8, ROUND(DIVIDE(_Ing, 1500000, 0) * 100, 0)))
+			VAR _Nar = IF(CONTAINSSTRING(_Fid, "VIP"), "Cuenta clave VIP; blindar relación con ejecutivo asignado y acuerdos anuales.", IF(CONTAINSSTRING(_Fid, "Riesgo"), "Baja recurrencia detectada; activar llamada comercial de rescate.", "Buena base activa; impulsar cross-selling para escalar a categoría VIP."))
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#0F172A;color:#F8FAFC;border:2px solid " & _Col & ";border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:8px;'>"
+			& "<div><div style='font-size:15.5px;font-weight:800;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:270px;'>💎 " & _Cli & "</div><div style='font-size:11px;color:#94A3B8;font-weight:600;'>" & _Tip & " • " & _Ciu & "</div></div>"
+			& "<span style='background:#1E293B;color:" & _Col & ";border:1px solid " & _Col & ";font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;'>" & _Fid & "</span></div>"
+			& "<div style='display:flex;gap:8px;margin-top:8px;'>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #38BDF8;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💰 INGRESOS</div><div style='font-size:18px;font-weight:800;color:#FFFFFF;'>RD$ " & FORMAT(_Ing / 1000, "#,##0") & "K</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid " & _Col & ";'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💵 UTILIDAD</div><div style='font-size:18px;font-weight:800;color:" & _Col & ";'>RD$ " & FORMAT(_Uti / 1000, "#,##0") & "K</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #F59E0B;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>🧾 PEDIDOS</div><div style='font-size:18px;font-weight:800;color:#FDE68A;'>" & FORMAT(_Ped, "#,##0") & "</div></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 12px;margin-top:8px;display:flex;align-items:center;gap:14px;'>"
+			& "<svg width='72' height='72' viewBox='0 0 80 80'><circle cx='40' cy='40' r='30' fill='none' stroke='#0F172A' stroke-width='10'/><circle cx='40' cy='40' r='30' fill='none' stroke='" & _Col & "' stroke-width='10' stroke-dasharray='" & _Dash & " 188.5' transform='rotate(-90 40 40)'/><text x='40' y='44' text-anchor='middle' fill='#FFFFFF' font-size='13' font-weight='800'>" & FORMAT(_Mrg, "0%") & "</text></svg>"
+			& "<div style='flex:1;'><div style='font-size:11px;font-weight:700;color:#CBD5E1;margin-bottom:5px;'>Scorecard de Cuenta (vs Meta VIP)</div>"
+			& "<svg width='100%' height='44' viewBox='0 0 280 44'>"
+			& "<text x='0' y='12' fill='#94A3B8' font-size='10.5' font-weight='700'>Valor</text><rect x='58' y='2' width='175' height='11' rx='5' fill='#0F172A'/><rect x='58' y='2' width='" & ROUND(_ValPct * 1.75, 0) & "' height='11' rx='5' fill='#38BDF8'/><text x='239' y='12' fill='#38BDF8' font-size='10.5' font-weight='800'>" & _ValPct & "%</text>"
+			& "<text x='0' y='35' fill='#94A3B8' font-size='10.5' font-weight='700'>Frec.</text><rect x='58' y='25' width='175' height='11' rx='5' fill='#0F172A'/><rect x='58' y='25' width='" & ROUND(_PedPct * 1.75, 0) & "' height='11' rx='5' fill='" & _Col & "'/><text x='239' y='35' fill='" & _Col & "' font-size='10.5' font-weight='800'>" & _Ped & " ped.</text></svg></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#E2E8F0;line-height:1.35;border-left:4px solid " & _Col & ";'>💡 <b>CRM:</b> " & _Nar & "</div></div>"
+		displayFolder: 07. Tooltips Storytelling
+		lineageTag: c7bdd87a-dfc6-5ee6-931f-89f5a967b647
+
+	measure 'HTML Tooltip 07 Logistica Ciudad' =
+			VAR _Ciu = SELECTEDVALUE(vw_ReporteImpacto360[Ciudad], "Ciudad")
+			VAR _Ped = COALESCE([Pedidos Totales], 0)
+			VAR _Ent = COALESCE([Pedidos Entregados], 0)
+			VAR _Can = COALESCE([Pedidos Cancelados], 0)
+			VAR _Dev = COALESCE([Pedidos Devueltos], 0)
+			VAR _Ave = MAX(0, _Ped - _Ent - _Can - _Dev)
+			VAR _Tasa = COALESCE([Tasa Entrega Exitosa %], 0)
+			VAR _WEnt = ROUND(DIVIDE(_Ent, _Ped, 0) * 380, 0)
+			VAR _WCan = ROUND(DIVIDE(_Can, _Ped, 0) * 380, 0)
+			VAR _WDev = ROUND(DIVIDE(_Dev, _Ped, 0) * 380, 0)
+			VAR _WAve = MAX(0, 380 - _WEnt - _WCan - _WDev)
+			VAR _Col = IF(_Tasa >= 0.92, "#10B981", IF(_Tasa >= 0.88, "#F59E0B", "#EF4444"))
+			VAR _Est = IF(_Tasa >= 0.92, "🟢 SLA Óptimo", IF(_Tasa >= 0.88, "🟡 SLA Aceptable", "🔴 SLA Crítico"))
+			VAR _Nar = _Ciu & " registra " & FORMAT(_Tasa, "0.0%") & " de entrega exitosa (" & FORMAT(_Can + _Dev + _Ave, "#,##0") & " incidencias totales)."
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#0F172A;color:#F8FAFC;border:2px solid " & _Col & ";border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:8px;'>"
+			& "<div style='font-size:16px;font-weight:800;color:#FFFFFF;'>🚚 " & _Ciu & "</div>"
+			& "<span style='background:#1E293B;color:" & _Col & ";border:1px solid " & _Col & ";font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;'>" & _Est & "</span></div>"
+			& "<div style='display:flex;gap:8px;margin-top:8px;'>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #10B981;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>✅ ENTREGADOS</div><div style='font-size:19px;font-weight:800;color:#10B981;'>" & FORMAT(_Ent, "#,##0") & "</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #EF4444;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>❌ CANCEL.</div><div style='font-size:19px;font-weight:800;color:#F87171;'>" & FORMAT(_Can, "#,##0") & "</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #F59E0B;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>↩️ DEV./AVER.</div><div style='font-size:19px;font-weight:800;color:#FDE68A;'>" & FORMAT(_Dev + _Ave, "#,##0") & "</div></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:9px 12px;margin-top:8px;'>"
+			& "<div style='display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-bottom:6px;'><span style='color:#CBD5E1;'>Distribución 100% de Estatus de Entrega</span><span style='color:" & _Col & ";font-size:14px;'>" & FORMAT(_Tasa, "0.0%") & "</span></div>"
+			& "<svg width='100%' height='18' viewBox='0 0 380 18'><rect x='0' y='2' width='" & _WEnt & "' height='14' rx='3' fill='#10B981'/><rect x='" & _WEnt & "' y='2' width='" & _WCan & "' height='14' fill='#EF4444'/><rect x='" & (_WEnt + _WCan) & "' y='2' width='" & _WDev & "' height='14' fill='#F59E0B'/><rect x='" & (_WEnt + _WCan + _WDev) & "' y='2' width='" & _WAve & "' height='14' rx='3' fill='#A855F7'/></svg>"
+			& "<div style='display:flex;justify-content:space-between;font-size:10.5px;color:#94A3B8;margin-top:5px;'><span>🟢 Entregado</span><span>🔴 Cancelado</span><span>🟡 Devuelto</span><span>🟣 Averiado</span></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#E2E8F0;line-height:1.35;border-left:4px solid " & _Col & ";'>💡 <b>Logística:</b> " & _Nar & "</div></div>"
+		displayFolder: 07. Tooltips Storytelling
+		lineageTag: 85c909d7-a528-5d77-aca0-29372d471c1b
+
+	measure 'HTML Tooltip 08 Cobranza Pago' =
+			VAR _Cond = COALESCE(SELECTEDVALUE(vw_ReporteImpacto360[CondicionPago]), SELECTEDVALUE(vw_ReporteImpacto360[MetodoPago]), "Condición de Pago")
+			VAR _Ing = COALESCE([Ingresos Netos], 0)
+			VAR _Tot = COALESCE(CALCULATE([Ingresos Netos], ALL(vw_ReporteImpacto360[CondicionPago]), ALL(vw_ReporteImpacto360[MetodoPago])), 1)
+			VAR _Part = DIVIDE(_Ing, _Tot, 0)
+			VAR _Ped = COALESCE([Pedidos Totales], 0)
+			VAR _Tkt = DIVIDE(_Ing, _Ped, 0)
+			VAR _PartPct = MIN(100, MAX(0, ROUND(_Part * 100, 0)))
+			VAR _Dash = ROUND(_PartPct * 1.88, 1)
+			VAR _Col = IF(CONTAINSSTRING(_Cond, "Contado") || CONTAINSSTRING(_Cond, "Efectivo"), "#10B981", IF(CONTAINSSTRING(_Cond, "15") || CONTAINSSTRING(_Cond, "Transferencia"), "#38BDF8", "#F59E0B"))
+			VAR _Est = IF(CONTAINSSTRING(_Cond, "Contado"), "🟢 Liquidez Inmediata", IF(CONTAINSSTRING(_Cond, "60"), "🔴 Crédito Extendido", "🟡 Flujo Programado"))
+			VAR _Nar = "Concentra " & FORMAT(_Part, "0.0%") & " de la facturación con ticket promedio de RD$ " & FORMAT(_Tkt / 1000, "#,##0") & "K por pedido."
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#0F172A;color:#F8FAFC;border:2px solid " & _Col & ";border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:8px;'>"
+			& "<div style='font-size:16px;font-weight:800;color:#FFFFFF;'>💳 " & _Cond & "</div>"
+			& "<span style='background:#1E293B;color:" & _Col & ";border:1px solid " & _Col & ";font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;'>" & _Est & "</span></div>"
+			& "<div style='display:flex;gap:8px;margin-top:8px;'>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #38BDF8;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💰 FACTURADO</div><div style='font-size:19px;font-weight:800;color:#FFFFFF;'>RD$ " & FORMAT(_Ing / 1000000, "#,##0.0") & "M</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid " & _Col & ";'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>🧾 PEDIDOS</div><div style='font-size:19px;font-weight:800;color:" & _Col & ";'>" & FORMAT(_Ped, "#,##0") & "</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #A78BFA;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💳 TICKET</div><div style='font-size:19px;font-weight:800;color:#E2E8F0;'>RD$ " & FORMAT(_Tkt / 1000, "#,##0") & "K</div></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 12px;margin-top:8px;display:flex;align-items:center;gap:14px;'>"
+			& "<svg width='74' height='74' viewBox='0 0 80 80'><circle cx='40' cy='40' r='30' fill='none' stroke='#0F172A' stroke-width='10'/><circle cx='40' cy='40' r='30' fill='none' stroke='" & _Col & "' stroke-width='10' stroke-dasharray='" & _Dash & " 188.5' transform='rotate(-90 40 40)'/><text x='40' y='44' text-anchor='middle' fill='#FFFFFF' font-size='14' font-weight='800'>" & _PartPct & "%</text></svg>"
+			& "<div style='flex:1;'><div style='font-size:12px;font-weight:700;color:#CBD5E1;margin-bottom:4px;'>Peso en Facturación Total</div><div style='font-size:11.5px;color:#94A3B8;margin-bottom:6px;'>Participación activa de esta modalidad de cobro sobre el total general.</div>"
+			& "<svg width='100%' height='10'><rect width='100%' height='10' rx='5' fill='#0F172A'/><rect width='" & _PartPct & "%' height='10' rx='5' fill='" & _Col & "'/></svg></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#E2E8F0;line-height:1.35;border-left:4px solid " & _Col & ";'>💡 <b>Tesorería:</b> " & _Nar & "</div></div>"
+		displayFolder: 07. Tooltips Storytelling
+		lineageTag: 86190d78-2602-53fa-b999-9a40f522d2eb
+
+	measure 'HTML Tooltip 09 Incidencias Tendencia' =
+			VAR _Mes = SELECTEDVALUE(Dim_Calendario[Mes], "Periodo")
+			VAR _Ped = COALESCE([Pedidos Totales], 0)
+			VAR _Can = COALESCE([Pedidos Cancelados], 0)
+			VAR _Dev = COALESCE([Pedidos Devueltos], 0)
+			VAR _Inc = MAX(0, _Ped - COALESCE([Pedidos Entregados], 0))
+			VAR _Ave = MAX(0, _Inc - _Can - _Dev)
+			VAR _TasaInc = DIVIDE(_Inc, _Ped, 0)
+			VAR _Imp = COALESCE([Impacto Cancelados], 0)
+			VAR _MaxC = MAX(1, MAX(_Can, MAX(_Dev, _Ave)))
+			VAR _HCan = ROUND(DIVIDE(_Can, _MaxC, 0) * 44, 0)
+			VAR _HDev = ROUND(DIVIDE(_Dev, _MaxC, 0) * 44, 0)
+			VAR _HAve = ROUND(DIVIDE(_Ave, _MaxC, 0) * 44, 0)
+			VAR _Col = IF(_TasaInc <= 0.08, "#10B981", IF(_TasaInc <= 0.12, "#F59E0B", "#EF4444"))
+			VAR _Est = IF(_TasaInc <= 0.08, "🟢 Bajo Control", IF(_TasaInc <= 0.12, "🟡 Atención", "🔴 Pico Crítico"))
+			VAR _Nar = "Se registraron " & FORMAT(_Inc, "#,##0") & " incidencias (" & FORMAT(_TasaInc, "0.0%") & " de los pedidos del mes)."
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#0F172A;color:#F8FAFC;border:2px solid " & _Col & ";border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:8px;'>"
+			& "<div style='font-size:16px;font-weight:800;color:#FFFFFF;'>⚠️ Incidencias • " & _Mes & "</div>"
+			& "<span style='background:#1E293B;color:" & _Col & ";border:1px solid " & _Col & ";font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;'>" & _Est & "</span></div>"
+			& "<div style='display:flex;gap:8px;margin-top:8px;'>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid " & _Col & ";'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>🚨 INCIDENCIAS</div><div style='font-size:19px;font-weight:800;color:" & _Col & ";'>" & FORMAT(_Inc, "#,##0") & "</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #F87171;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💸 IMPACTO</div><div style='font-size:19px;font-weight:800;color:#F87171;'>RD$ " & FORMAT(_Imp / 1000000, "#,##0.0") & "M</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #F59E0B;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>📉 TASA %</div><div style='font-size:19px;font-weight:800;color:#FDE68A;'>" & FORMAT(_TasaInc, "0.0%") & "</div></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 12px;margin-top:8px;'>"
+			& "<div style='font-size:11px;font-weight:700;color:#CBD5E1;margin-bottom:4px;'>Desglose por Tipo de Incidencia (Pedidos)</div>"
+			& "<svg width='100%' height='66' viewBox='0 0 380 66'>"
+			& "<rect x='30' y='" & (50 - _HCan) & "' width='70' height='" & _HCan & "' rx='5' fill='#EF4444'/><text x='65' y='" & (46 - _HCan) & "' text-anchor='middle' fill='#F87171' font-size='11' font-weight='800'>" & _Can & "</text><text x='65' y='63' text-anchor='middle' fill='#CBD5E1' font-size='10.5'>Cancelados</text>"
+			& "<rect x='155' y='" & (50 - _HDev) & "' width='70' height='" & _HDev & "' rx='5' fill='#F59E0B'/><text x='190' y='" & (46 - _HDev) & "' text-anchor='middle' fill='#FDE68A' font-size='11' font-weight='800'>" & _Dev & "</text><text x='190' y='63' text-anchor='middle' fill='#CBD5E1' font-size='10.5'>Devueltos</text>"
+			& "<rect x='280' y='" & (50 - _HAve) & "' width='70' height='" & _HAve & "' rx='5' fill='#A855F7'/><text x='315' y='" & (46 - _HAve) & "' text-anchor='middle' fill='#D8B4FE' font-size='11' font-weight='800'>" & _Ave & "</text><text x='315' y='63' text-anchor='middle' fill='#CBD5E1' font-size='10.5'>Averiados</text></svg></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#E2E8F0;line-height:1.35;border-left:4px solid " & _Col & ";'>💡 <b>Auditoría:</b> " & _Nar & "</div></div>"
+		displayFolder: 07. Tooltips Storytelling
+		lineageTag: 632f96e4-9175-55a2-9e6d-626abc4fe4a3
+
+	measure 'HTML Tooltip 10 Producto Inventario' =
+			VAR _Prod = SELECTEDVALUE(vw_ReporteImpacto360[Producto], "Producto")
+			VAR _Cat = SELECTEDVALUE(vw_ReporteImpacto360[Categoria], "")
+			VAR _Ing = COALESCE([Ingresos Netos], 0)
+			VAR _Uti = COALESCE([Utilidad Neta], 0)
+			VAR _Mrg = COALESCE([Margen Neto %], 0)
+			VAR _Stk = COALESCE([Stock Actual Total], 0)
+			VAR _Col = IF(_Stk < 20, "#EF4444", IF(_Stk <= 45, "#F59E0B", "#10B981"))
+			VAR _Est = IF(_Stk < 20, "🔴 Stock Crítico", IF(_Stk <= 45, "🟡 Stock Alerta", "🟢 Stock Óptimo"))
+			VAR _PosX = MIN(372, MAX(8, ROUND(DIVIDE(_Stk, 100, 0) * 380, 0)))
+			VAR _Nar = IF(_Stk < 20, "Reposición urgente recomendada para evitar quiebre de stock y pérdida de ventas.", IF(_Stk <= 45, "Monitorear rotación semanal y programar orden de compra.", "Inventario saludable para cubrir la demanda proyectada sin riesgo."))
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#0F172A;color:#F8FAFC;border:2px solid " & _Col & ";border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:8px;'>"
+			& "<div><div style='font-size:15.5px;font-weight:800;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:270px;'>🏆 " & _Prod & "</div><div style='font-size:11px;color:#94A3B8;font-weight:600;'>" & _Cat & "</div></div>"
+			& "<span style='background:#1E293B;color:" & _Col & ";border:1px solid " & _Col & ";font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;'>" & _Est & "</span></div>"
+			& "<div style='display:flex;gap:8px;margin-top:8px;'>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #38BDF8;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💰 INGRESOS</div><div style='font-size:19px;font-weight:800;color:#FFFFFF;'>RD$ " & FORMAT(_Ing / 1000000, "#,##0.0") & "M</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #10B981;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💵 UTILIDAD</div><div style='font-size:19px;font-weight:800;color:#10B981;'>RD$ " & FORMAT(_Uti / 1000000, "#,##0.0") & "M</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #A78BFA;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>📊 MARGEN</div><div style='font-size:19px;font-weight:800;color:#E2E8F0;'>" & FORMAT(_Mrg, "0.0%") & "</div></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:9px 12px;margin-top:8px;'>"
+			& "<div style='display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-bottom:6px;'><span style='color:#CBD5E1;'>Termómetro de Inventario (Crítico &lt;20 | Alerta 20-45 | Óptimo &gt;45)</span><span style='color:" & _Col & ";font-size:14px;'>" & FORMAT(_Stk, "#,##0") & " uds</span></div>"
+			& "<svg width='100%' height='24' viewBox='0 0 380 24'><rect x='0' y='6' width='76' height='12' rx='4' fill='#EF4444'/><rect x='78' y='6' width='95' height='12' fill='#F59E0B'/><rect x='175' y='6' width='205' height='12' rx='4' fill='#10B981'/><circle cx='" & _PosX & "' cy='12' r='7' fill='#FFFFFF' stroke='#0F172A' stroke-width='2.5'/></svg></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#E2E8F0;line-height:1.35;border-left:4px solid " & _Col & ";'>💡 <b>Inventario:</b> " & _Nar & "</div></div>"
+		displayFolder: 07. Tooltips Storytelling
+		lineageTag: 0841a568-e631-53d1-b50e-3839bf274de0
+
+	measure 'ABC Total Cartera' = COALESCE(COUNTROWS(vw_Clientes360_ABC), 0)
+		formatString: #,##0
+		displayFolder: 08. Clientes ABC
+		lineageTag: d64476da-d120-51f9-baf1-c63f13b4bb06
+
+	measure 'ABC Clientes Clase A' = COALESCE(CALCULATE(COUNTROWS(vw_Clientes360_ABC), vw_Clientes360_ABC[SegmentoABC] = "A - Vitales (80%)"), 0)
+		formatString: #,##0
+		displayFolder: 08. Clientes ABC
+		lineageTag: efe00cb8-2e54-522b-b7d0-aec6a6c70827
+
+	measure 'ABC Clientes Sin Compras' = COALESCE(CALCULATE(COUNTROWS(vw_Clientes360_ABC), vw_Clientes360_ABC[TotalPedidos] = 0), 0)
+		formatString: #,##0
+		displayFolder: 08. Clientes ABC
+		lineageTag: d3ce6792-f10d-5050-8983-358283ee9944
+
+	measure 'ABC Tasa Retencion %' = COALESCE(DIVIDE(CALCULATE(COUNTROWS(vw_Clientes360_ABC), vw_Clientes360_ABC[EstatusActividad] = "Activo Reciente"), COUNTROWS(vw_Clientes360_ABC), 0), 0)
+		formatString: 0.0%
+		displayFolder: 08. Clientes ABC
+		lineageTag: d1d61c62-d299-5db9-ace7-b74df3f04c1b
+
+	measure 'ABC Antiguedad Prom Dias' = COALESCE(CALCULATE(AVERAGE(vw_Clientes360_ABC[AntiguedadDias]), vw_Clientes360_ABC[TotalPedidos] > 0), 0)
+		formatString: #,##0
+		displayFolder: 08. Clientes ABC
+		lineageTag: 5c66349b-c465-5adc-9d91-04a2961c1f21
+
+	measure 'ABC Ingresos Netos' = COALESCE(SUM(vw_Clientes360_ABC[IngresosNetos]), 0)
+		formatString: #,##0
+		displayFolder: 08. Clientes ABC
+		lineageTag: 7ed88051-b18b-5626-be7b-d21d8a93a3d9
+
+	measure 'ABC Ingresos Netos RD$' = "RD$ " & FORMAT(COALESCE([ABC Ingresos Netos], 0), "#,##0")
+		displayFolder: 08. Clientes ABC
+		lineageTag: 591a81a8-2f41-5827-a787-b566fffb9e2a
+
+	measure 'ABC Pedidos Totales' = COALESCE(SUM(vw_Clientes360_ABC[TotalPedidos]), 0)
+		formatString: #,##0
+		displayFolder: 08. Clientes ABC
+		lineageTag: 0b4b5df7-b121-54e1-8bfd-368f1daa0039
+
+	measure 'ABC Recencia Prom Dias' = COALESCE(CALCULATE(AVERAGE(vw_Clientes360_ABC[DiasRecencia]), vw_Clientes360_ABC[TotalPedidos] > 0), 0)
+		formatString: #,##0
+		displayFolder: 08. Clientes ABC
+		lineageTag: ca400bad-4925-5b0e-92b2-f8f9d6322745
+
+	measure 'ABC Semaforo Cartera' = VAR _E = SELECTEDVALUE(vw_Clientes360_ABC[EstatusActividad], "Sin Compras (Nunca)") RETURN SWITCH(_E, "Activo Reciente", "🟢 Activo", "Esporádico (1 compra)", "🟡 Esporádico", "En Riesgo", "🟠 En Riesgo", "Dormido (>1 año)", "🔴 Dormido", "⚫ Sin Compras")
+		displayFolder: 08. Clientes ABC
+		lineageTag: af65d095-b8b7-5e2d-975f-7a8347f8da43
+
+	measure 'HTML KPI P5 1 Total Cartera' =
+			VAR _Val = FORMAT([ABC Total Cartera], "#,##0")
+			VAR _Sub = "<span style='background:#DBEAFE;color:#1E40AF;font-weight:700;padding:1px 5px;border-radius:4px;'>100%</span><span>Base Clientes</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #1E3A8A;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>👥</span><span>Cartera Total</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div></div>"
+		displayFolder: 08. Clientes ABC
+		lineageTag: 8f597dac-a3f0-5fab-b767-499d36288cdd
+
+	measure 'HTML KPI P5 2 Clase A Pareto' =
+			VAR _Val = FORMAT([ABC Clientes Clase A], "#,##0")
+			VAR _Sub = "<span style='background:#DCFCE7;color:#166534;font-weight:700;padding:1px 5px;border-radius:4px;'>" & FORMAT(DIVIDE([ABC Clientes Clase A], [ABC Total Cartera], 0), "0.0%") & "</span><span>Pareto Vital</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #10B981;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>🏆</span><span>Clase A (80% Ing.)</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div></div>"
+		displayFolder: 08. Clientes ABC
+		lineageTag: d6c2f4ab-5381-5e76-a23b-7c5d5d97cd0e
+
+	measure 'HTML KPI P5 3 Tasa Retencion' =
+			VAR _Val = FORMAT([ABC Tasa Retencion %], "0.0%")
+			VAR _Sub = "<span style='background:#E0F2FE;color:#0369A1;font-weight:700;padding:1px 5px;border-radius:4px;'>&lt;=180d</span><span>Última Compra</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #0284C7;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>🔄</span><span>Activos Recientes</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div></div>"
+		displayFolder: 08. Clientes ABC
+		lineageTag: 1f50e4ac-beb0-52c6-88cd-9d29f56d3cc8
+
+	measure 'HTML KPI P5 4 Sin Compras' =
+			VAR _Val = FORMAT([ABC Clientes Sin Compras], "#,##0")
+			VAR _Sub = "<span style='background:#FEE2E2;color:#991B1B;font-weight:700;padding:1px 5px;border-radius:4px;'>" & FORMAT(DIVIDE([ABC Clientes Sin Compras], [ABC Total Cartera], 0), "0.0%") & "</span><span>0 Pedidos</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #EF4444;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>⚫</span><span>Sin Compras (Nunca)</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div></div>"
+		displayFolder: 08. Clientes ABC
+		lineageTag: 00828dd7-4dee-52a1-91f1-d47c86299435
+
+	measure 'HTML KPI P5 5 Antiguedad Prom' =
+			VAR _Val = FORMAT([ABC Antiguedad Prom Dias], "#,##0") & " d"
+			VAR _Sub = "<span style='background:#FEF3C7;color:#92400E;font-weight:700;padding:1px 5px;border-radius:4px;'>Rec. " & FORMAT([ABC Recencia Prom Dias], "#,##0") & "d</span><span>Ciclo Vida</span>"
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #F59E0B;border-radius:8px;padding:7px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='font-size:11px;font-weight:600;color:#475569;display:flex;align-items:center;gap:5px;white-space:nowrap;'><span>⏳</span><span>Antigüedad Prom.</span></div>"
+			& "<div style='font-size:20px;font-weight:800;color:#0F172A;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _Val & "</div>"
+			& "<div style='font-size:10px;color:#64748B;display:flex;align-items:center;gap:5px;white-space:nowrap;'>" & _Sub & "</div></div>"
+		displayFolder: 08. Clientes ABC
+		lineageTag: ba2a6173-680d-5ff9-9115-8986b6683c50
+
+	measure 'HTML Tooltip 11 Clientes ABC Ejecutivo' =
+			VAR _Tit = COALESCE(SELECTEDVALUE(vw_Clientes360_ABC[Cliente]), SELECTEDVALUE(vw_Clientes360_ABC[SegmentoABC]), SELECTEDVALUE(vw_Clientes360_ABC[EstatusActividad]), "Cartera Clientes ABC")
+			VAR _Seg = SELECTEDVALUE(vw_Clientes360_ABC[SegmentoABC], "Múltiples Clases")
+			VAR _EstAct = SELECTEDVALUE(vw_Clientes360_ABC[EstatusActividad], "Consolidado")
+			VAR _Cli = COALESCE([ABC Total Cartera], 0)
+			VAR _TotCli = COALESCE(CALCULATE([ABC Total Cartera], ALL(vw_Clientes360_ABC)), 1)
+			VAR _Ing = COALESCE([ABC Ingresos Netos], 0)
+			VAR _TotIng = COALESCE(CALCULATE([ABC Ingresos Netos], ALL(vw_Clientes360_ABC)), 1)
+			VAR _Ped = COALESCE([ABC Pedidos Totales], 0)
+			VAR _Ant = COALESCE([ABC Antiguedad Prom Dias], 0)
+			VAR _Rec = COALESCE([ABC Recencia Prom Dias], 0)
+			VAR _PartIng = DIVIDE(_Ing, _TotIng, 0)
+			VAR _PartCli = DIVIDE(_Cli, _TotCli, 0)
+			VAR _IngPct = MIN(100, MAX(0, ROUND(_PartIng * 100, 0)))
+			VAR _CliPct = MIN(100, MAX(0, ROUND(_PartCli * 100, 0)))
+			VAR _Dash = ROUND(_IngPct * 1.88, 1)
+			VAR _Col = SWITCH(TRUE(), CONTAINSSTRING(_Seg, "A -") || _EstAct = "Activo Reciente", "#10B981", CONTAINSSTRING(_Seg, "B -") || _EstAct = "Esporádico (1 compra)", "#38BDF8", CONTAINSSTRING(_Seg, "C -") || _EstAct = "En Riesgo", "#F59E0B", "#EF4444")
+			VAR _Badge = SWITCH(TRUE(), CONTAINSSTRING(_Seg, "A -"), "🟢 Clase A • Vital 80%", CONTAINSSTRING(_Seg, "B -"), "🔵 Clase B • Intermedio", CONTAINSSTRING(_Seg, "C -"), "🟡 Clase C • Cola Larga", CONTAINSSTRING(_Seg, "D -"), "⚫ Sin Compras (0%)", "📊 " & _EstAct)
+			VAR _Nar = SWITCH(TRUE(), CONTAINSSTRING(_Seg, "D -") || _Ped = 0, "Cuentas registradas sin ninguna transacción; activar campaña de bienvenida y primer pedido.", CONTAINSSTRING(_Seg, "A -"), "Núcleo vital de Pareto: concentra el mayor aporte de ingresos (" & FORMAT(_PartIng, "0.0%") & ") con alta prioridad de retención.", "Representa " & FORMAT(_PartCli, "0.0%") & " de la cartera y aporta " & FORMAT(_PartIng, "0.0%") & " de los ingresos; potencial de upselling y reactivación.")
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#0F172A;color:#F8FAFC;border:2px solid " & _Col & ";border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:8px;'>"
+			& "<div><div style='font-size:17px;font-weight:800;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px;'>🎯 " & _Tit & "</div><div style='font-size:11.5px;color:#94A3B8;font-weight:600;'>Resumen Ejecutivo • Pareto ABC & Retención</div></div>"
+			& "<span style='background:#1E293B;color:" & _Col & ";border:1px solid " & _Col & ";font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:99px;'>" & _Badge & "</span></div>"
+			& "<div style='display:flex;gap:8px;margin-top:8px;'>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #38BDF8;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>💰 INGRESOS</div><div style='font-size:18px;font-weight:800;color:#FFFFFF;'>RD$ " & FORMAT(_Ing / 1000000, "#,##0.0") & "M</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid " & _Col & ";'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>👥 CLIENTES</div><div style='font-size:18px;font-weight:800;color:" & _Col & ";'>" & FORMAT(_Cli, "#,##0") & "</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #A78BFA;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>🧾 PEDIDOS</div><div style='font-size:18px;font-weight:800;color:#E2E8F0;'>" & FORMAT(_Ped, "#,##0") & "</div></div>"
+			& "<div style='flex:1;background:#1E293B;border-radius:10px;padding:8px 10px;border-top:3px solid #F59E0B;'><div style='font-size:10.5px;color:#94A3B8;font-weight:700;'>⏳ ANTIGÜEDAD</div><div style='font-size:18px;font-weight:800;color:#FDE68A;'>" & FORMAT(_Ant, "#,##0") & "d</div></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:10px 14px;margin-top:8px;display:flex;align-items:center;gap:16px;'>"
+			& "<svg width='78' height='78' viewBox='0 0 80 80'><circle cx='40' cy='40' r='30' fill='none' stroke='#0F172A' stroke-width='10'/><circle cx='40' cy='40' r='30' fill='none' stroke='" & _Col & "' stroke-width='10' stroke-dasharray='" & _Dash & " 188.5' transform='rotate(-90 40 40)'/><text x='40' y='44' text-anchor='middle' fill='#FFFFFF' font-size='14' font-weight='800'>" & _IngPct & "%</text></svg>"
+			& "<div style='flex:1;'><div style='font-size:11.5px;font-weight:700;color:#CBD5E1;margin-bottom:6px;'>Balance Pareto: % Ingresos vs % Cartera (Recencia: " & FORMAT(_Rec, "#,##0") & "d)</div>"
+			& "<svg width='100%' height='48' viewBox='0 0 340 48'>"
+			& "<text x='0' y='13' fill='#94A3B8' font-size='11' font-weight='700'>Ingresos</text><rect x='68' y='3' width='215' height='12' rx='6' fill='#0F172A'/><rect x='68' y='3' width='" & ROUND(_IngPct * 2.15, 0) & "' height='12' rx='6' fill='" & _Col & "'/><text x='290' y='13' fill='" & _Col & "' font-size='11.5' font-weight='800'>" & FORMAT(_PartIng, "0.0%") & "</text>"
+			& "<text x='0' y='38' fill='#94A3B8' font-size='11' font-weight='700'>Cartera</text><rect x='68' y='28' width='215' height='12' rx='6' fill='#0F172A'/><rect x='68' y='28' width='" & ROUND(_CliPct * 2.15, 0) & "' height='12' rx='6' fill='#38BDF8'/><text x='290' y='38' fill='#38BDF8' font-size='11.5' font-weight='800'>" & FORMAT(_PartCli, "0.0%") & "</text></svg></div></div>"
+			& "<div style='background:#1E293B;border-radius:10px;padding:9px 12px;font-size:13px;color:#E2E8F0;line-height:1.38;border-left:4px solid " & _Col & ";'>💡 <b>Resumen Ejecutivo:</b> " & _Nar & "</div></div>"
+		displayFolder: 07. Tooltips Storytelling
+		lineageTag: 5df7ba5e-1004-5b16-8eff-c7602fec446c
+
+	measure 'HTML Pagina Autor Oficial' =
+			"<div style='position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:1.5px solid #CBD5E1;border-top:5px solid #0F172A;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			& "<div style='display:flex;gap:26px;align-items:center;flex:1;'>"
+			& "<div style='width:265px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;text-align:center;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:18px 16px;'>"
+			& "<img src='https://avatars.githubusercontent.com/u/38921558?v=4' alt='Ing. Juancito Peña Vizcaíno' style='width:185px;height:185px;object-fit:cover;border-radius:50%;border:4px solid #0F172A;box-shadow:0 8px 20px rgba(15,23,42,0.18);margin-bottom:14px;'/>"
+			& "<div style='font-size:17px;font-weight:800;color:#0F172A;line-height:1.2;'>Ing. Juancito Peña Vizcaíno</div>"
+			& "<div style='font-size:11.5px;color:#475569;font-weight:600;margin-top:4px;margin-bottom:12px;'>Arquitecto Digital • Docente • @JuancitoDevV</div>"
+			& "<div style='display:flex;flex-wrap:wrap;justify-content:center;gap:5px;'>"
+			& "<span style='background:#0F172A;color:#FFFFFF;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:6px;'>Data Analyst</span>"
+			& "<span style='background:#DC2626;color:#FFFFFF;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:6px;'>Full Stack Dev</span>"
+			& "<span style='background:#2563EB;color:#FFFFFF;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:6px;'>AI &amp; API Expert</span>"
+			& "<span style='background:#F59E0B;color:#0F172A;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:6px;'>Líder I+D+i</span>"
+			& "</div></div>"
+			& "<div style='flex:1;display:flex;flex-direction:column;gap:12px;'>"
+			& "<div><div style='font-size:12px;font-weight:800;color:#2563EB;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;'>👨‍💻 Perfil Profesional &amp; Trayectoria</div>"
+			& "<div style='font-size:13px;color:#0F172A;line-height:1.55;font-weight:500;'><b>Ingeniero en Sistemas y Computación</b> con Postgrado en <b>Ingeniería de Software</b> y Maestría en <b>Sistemas Mención Gerencial</b> (<i>Universidad Dominicana O&amp;M</i>). Con más de <b>15 años de trayectoria</b>, transformo problemas de alta complejidad en soluciones escalables. Durante el último año, he centrado mi trabajo en <b>I+D+i (Investigación, Desarrollo e Innovación)</b>, explorando arquitecturas de <b>IA Generativa (RAG / LLMs)</b>, integración de agentes autónomos con bases de datos y orquestación de APIs empresariales.</div></div>"
+			& "<div style='background:#F8FAFC;border-left:4px solid #2563EB;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#1E293B;line-height:1.5;'>🔬 <b>Mi motor es el aprendizaje a través de los retos:</b> me apasionan los <i>casos de uso reales</i>, las <b>pruebas técnicas rigurosas</b>, la investigación profunda y el diseño de soluciones directas a problemas de ingeniería. 🎓 Como <strong>docente universitario</strong> y creador del canal educativo <b>@JuancitoDevV</b>, comparto este conocimiento práctico mediante ejercicios y proyectos de código abierto para acercar la tecnología a problemas reales. 🚀</div>"
+			& "<div><div style='font-size:12px;font-weight:800;color:#0F172A;margin-bottom:7px;'>⚡ Ecosistema de Tecnologías &amp; Stack Oficial:</div>"
+			& "<div style='display:flex;flex-wrap:wrap;gap:6px;'><span style='display:inline-flex;align-items:center;gap:5px;background:#FFFBEB;color:#92400E;border:1px solid #FDE68A;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg' style='width:15px;height:15px;object-fit:contain;'/>Power BI</span><span style='display:inline-flex;align-items:center;gap:5px;background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg' style='width:15px;height:15px;object-fit:contain;'/>SQL Server</span><span style='display:inline-flex;align-items:center;gap:5px;background:#EFF6FF;color:#1E40AF;border:1px solid #BFDBFE;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' style='width:15px;height:15px;object-fit:contain;'/>Python</span><span style='display:inline-flex;align-items:center;gap:5px;background:#F5F3FF;color:#5B21B6;border:1px solid #DDD6FE;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg' style='width:15px;height:15px;object-fit:contain;'/>C#</span><span style='display:inline-flex;align-items:center;gap:5px;background:#F5F3FF;color:#5B21B6;border:1px solid #DDD6FE;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg' style='width:15px;height:15px;object-fit:contain;'/>.NET / MAUI</span><span style='display:inline-flex;align-items:center;gap:5px;background:#ECFEFF;color:#155E75;border:1px solid #A5F3FC;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' style='width:15px;height:15px;object-fit:contain;'/>React</span><span style='display:inline-flex;align-items:center;gap:5px;background:#F1F5F9;color:#0F172A;border:1px solid #CBD5E1;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' style='width:15px;height:15px;object-fit:contain;'/>Next.js</span><span style='display:inline-flex;align-items:center;gap:5px;background:#FEFCE8;color:#854D0E;border:1px solid #FEF08A;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' style='width:15px;height:15px;object-fit:contain;'/>JavaScript</span><span style='display:inline-flex;align-items:center;gap:5px;background:#FFF7ED;color:#9A3412;border:1px solid #FED7AA;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' style='width:15px;height:15px;object-fit:contain;'/>HTML5</span><span style='display:inline-flex;align-items:center;gap:5px;background:#EFF6FF;color:#1E40AF;border:1px solid #BFDBFE;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' style='width:15px;height:15px;object-fit:contain;'/>CSS3</span><span style='display:inline-flex;align-items:center;gap:5px;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg' style='width:15px;height:15px;object-fit:contain;'/>Azure</span><span style='display:inline-flex;align-items:center;gap:5px;background:#ECFEFF;color:#0369A1;border:1px solid #A5F3FC;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' style='width:15px;height:15px;object-fit:contain;'/>Docker</span><span style='display:inline-flex;align-items:center;gap:5px;background:#F1F5F9;color:#0F172A;border:1px solid #CBD5E1;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;'><img src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' style='width:15px;height:15px;object-fit:contain;'/>GitHub</span></div></div></div></div>"
+			& "<div style='border-top:1.5px solid #E2E8F0;padding-top:9px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#475569;font-weight:600;'>"
+			& "<span>🏛️ <b>Reporte Impacto 360</b> — Diseñado y desarrollado por <b>Ing. Juancito Peña Vizcaíno</b></span>"
+			& "<span>© 2026 • Todos los derechos reservados • @JuancitoDevV</span></div></div>"
+		displayFolder: 09. Autor y Footer
+		lineageTag: 6df693b6-cdde-5a87-8a91-f4e0874bed64
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    ColumnasQuitadas = Table.RemoveColumns(Origen,{"Columna1"})
+				in
+				    ColumnasQuitadas
+

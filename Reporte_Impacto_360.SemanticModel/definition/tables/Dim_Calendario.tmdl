@@ -1,0 +1,66 @@
+table Dim_Calendario
+	lineageTag: 4bd4cdc0-6ff4-44d4-9c2a-6c4fb728b1d0
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: db9d3c58-97ad-4561-8298-d94533ce654b
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b396280-9796-491d-a41f-ded6eba71c67
+		summarizeBy: none
+		sourceColumn: [Anio]
+
+	column Trimestre
+		dataType: string
+		lineageTag: dd969a26-73d2-4a63-be20-f988a4bfeee6
+		summarizeBy: none
+		sourceColumn: [Trimestre]
+
+	column NumMes
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e273c2e-ef53-4904-bea0-ca037a9ce102
+		summarizeBy: none
+		sourceColumn: [NumMes]
+
+	column Mes
+		dataType: string
+		lineageTag: 7af4f0ad-1650-4c64-ac10-136f4cf19409
+		summarizeBy: none
+		sourceColumn: [Mes]
+		sortByColumn: NumMes
+
+	column MesCorto
+		dataType: string
+		lineageTag: db8e1e52-1c31-43c0-8f75-da7244ee7ff0
+		summarizeBy: none
+		sourceColumn: [MesCorto]
+		sortByColumn: NumMes
+
+	partition Dim_Calendario = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2024, 1, 1), DATE(2026, 12, 31)),
+				    "Anio", YEAR([Date]),
+				    "Trimestre", "Q" & QUARTER([Date]),
+				    "NumMes", MONTH([Date]),
+				    "Mes", SWITCH(MONTH([Date]),
+				        1, "Enero", 2, "Febrero", 3, "Marzo", 4, "Abril",
+				        5, "Mayo", 6, "Junio", 7, "Julio", 8, "Agosto",
+				        9, "Septiembre", 10, "Octubre", 11, "Noviembre", 12, "Diciembre"
+				    ),
+				    "MesCorto", SWITCH(MONTH([Date]),
+				        1, "Ene", 2, "Feb", 3, "Mar", 4, "Abr",
+				        5, "May", 6, "Jun", 7, "Jul", 8, "Ago",
+				        9, "Sep", 10, "Oct", 11, "Nov", 12, "Dic"
+				    )
+				)
+

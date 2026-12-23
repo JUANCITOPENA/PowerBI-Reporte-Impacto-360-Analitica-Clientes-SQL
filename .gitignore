@@ -1,0 +1,13 @@
+# Archivos excluidos por solicitud del autor
+image_*.jpg
+Prompt_Maestro_Dashboard_ReporteImpacto360.md
+.backup/
+
+# Temporales de Power BI y sistema
+*.pbix
+*.pbit
+.pbi/localSettings.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
