@@ -5,6 +5,8 @@
 [![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%7C%20PBIR%20%7C%20TMDL-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)]() [![SQL Server](https://img.shields.io/badge/SQL%20Server-Star%20Schema%20%26%20Views-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)]() [![DAX](https://img.shields.io/badge/DAX-96%20Medidas%20Enterprise-2563EB?style=for-the-badge)]() [![Zero-Frown](https://img.shields.io/badge/Quality%20Gate-100%25%20Zero--Frown-10B981?style=for-the-badge)]()
 
 > **Manual Técnico y Tutorial End-to-End** • Diseñado y desarrollado por **Ing. Juancito Peña Vizcaíno** (`@JuancitoDevV`).
+>
+> 🌐 **[![Ver Dashboard Interactivo en Vivo](https://img.shields.io/badge/▶_VER_DASHBOARD_INTERACTIVO_EN_VIVO-Power_BI_Service-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://app.powerbi.com/view?r=eyJrIjoiZjVlNWYxODMtYjc2ZS00OWQzLWJjZGMtNjA0MzcyYzRhODg5IiwidCI6IjMwOTE4NjllLTFiNWMtNDlhNy1iZWQwLTA1ODJiMjBlYzg0NSIsImMiOjJ9)**
 
 ---
 
