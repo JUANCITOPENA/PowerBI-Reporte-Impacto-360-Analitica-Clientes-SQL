@@ -485,6 +485,9 @@ VAR _S = [Stock Actual Total] RETURN SWITCH(TRUE(), _S < 20, "🔴 Crítico (<20
 #### 50. `HTML KPI P1 1 Ingresos Netos`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Ingresos Netos](recursos/kpi_p1_1.png)
+
 ```dax
 HTML KPI P1 1 Ingresos Netos =
 VAR _Val = "RD$ " & FORMAT(DIVIDE([Ingresos Netos], 1000000, 0), "#,##0.0") & "M"
@@ -500,6 +503,9 @@ RETURN
 #### 51. `HTML KPI P1 2 Utilidad Neta`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Utilidad Neta](recursos/kpi_p1_2.png)
+
 ```dax
 HTML KPI P1 2 Utilidad Neta =
 VAR _Val = "RD$ " & FORMAT(DIVIDE([Utilidad Neta], 1000000, 0), "#,##0.0") & "M"
@@ -515,6 +521,9 @@ RETURN
 #### 52. `HTML KPI P1 3 Margen Neto`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Margen Neto %](recursos/kpi_p1_3.png)
+
 ```dax
 HTML KPI P1 3 Margen Neto =
 VAR _Val = FORMAT([Margen Neto %], "0.0%")
@@ -530,6 +539,9 @@ RETURN
 #### 53. `HTML KPI P1 4 Descuento Promedio`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Descuento Promedio](recursos/kpi_p1_4.png)
+
 ```dax
 HTML KPI P1 4 Descuento Promedio =
 VAR _Val = FORMAT([Descuento Promedio %], "0.0%")
@@ -545,6 +557,9 @@ RETURN
 #### 54. `HTML KPI P1 5 Pedidos Totales`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Pedidos Totales](recursos/kpi_p1_5.png)
+
 ```dax
 HTML KPI P1 5 Pedidos Totales =
 VAR _Val = FORMAT([Pedidos Totales], "#,##0")
@@ -1071,6 +1086,9 @@ VAR _E = SELECTEDVALUE(vw_Clientes360_ABC[EstatusActividad], "Sin Compras (Nunca
 #### 76. `HTML KPI P5 1 Total Cartera`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Cartera Total](recursos/kpi_p5_1.png)
+
 ```dax
 HTML KPI P5 1 Total Cartera =
 VAR _Val = FORMAT([ABC Total Cartera], "#,##0")
@@ -1085,6 +1103,9 @@ RETURN
 #### 77. `HTML KPI P5 2 Clase A Pareto`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Clase A (80% Ing.)](recursos/kpi_p5_2.png)
+
 ```dax
 HTML KPI P5 2 Clase A Pareto =
 VAR _Val = FORMAT([ABC Clientes Clase A], "#,##0")
@@ -1099,6 +1120,9 @@ RETURN
 #### 78. `HTML KPI P5 3 Tasa Retencion`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Activos Recientes](recursos/kpi_p5_3.png)
+
 ```dax
 HTML KPI P5 3 Tasa Retencion =
 VAR _Val = FORMAT([ABC Tasa Retencion %], "0.0%")
@@ -1113,6 +1137,9 @@ RETURN
 #### 79. `HTML KPI P5 4 Sin Compras`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Sin Compras (Nunca)](recursos/kpi_p5_4.png)
+
 ```dax
 HTML KPI P5 4 Sin Compras =
 VAR _Val = FORMAT([ABC Clientes Sin Compras], "#,##0")
@@ -1127,6 +1154,9 @@ RETURN
 #### 80. `HTML KPI P5 5 Antiguedad Prom`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Antigüedad Prom.](recursos/kpi_p5_5.png)
+
 ```dax
 HTML KPI P5 5 Antiguedad Prom =
 VAR _Val = FORMAT([ABC Antiguedad Prom Dias], "#,##0") & " d"
@@ -1144,6 +1174,9 @@ RETURN
 #### 81. `HTML KPI P2 1 Clientes Activos`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Clientes Activos](recursos/kpi_p2_1.png)
+
 ```dax
 HTML KPI P2 1 Clientes Activos =
 VAR _Val = FORMAT([Clientes Activos], "#,##0")
@@ -1159,6 +1192,9 @@ RETURN
 #### 82. `HTML KPI P2 2 Tasa Recurrencia`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Tasa Recurrencia](recursos/kpi_p2_2.png)
+
 ```dax
 HTML KPI P2 2 Tasa Recurrencia =
 VAR _Val = FORMAT([Tasa Recurrencia %], "0.0%")
@@ -1174,6 +1210,9 @@ RETURN
 #### 83. `HTML KPI P2 3 Ticket Promedio`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Ticket / Cliente](recursos/kpi_p2_3.png)
+
 ```dax
 HTML KPI P2 3 Ticket Promedio =
 VAR _Val = "RD$ " & FORMAT(DIVIDE([Ticket Promedio Cliente], 1000, 0), "#,##0.0") & "K"
@@ -1189,6 +1228,9 @@ RETURN
 #### 84. `HTML KPI P2 4 Impacto Campañas`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Frecuencia Prom.](recursos/kpi_p2_4.png)
+
 ```dax
 HTML KPI P2 4 Impacto Campañas =
 VAR _Val = "RD$ " & FORMAT(DIVIDE([Ventas con Campaña], 1000000, 0), "#,##0.0") & "M"
@@ -1204,6 +1246,9 @@ RETURN
 #### 85. `HTML KPI P2 5 Sin Asignar`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Clientes VIP](recursos/kpi_p2_5.png)
+
 ```dax
 HTML KPI P2 5 Sin Asignar =
 VAR _Val = FORMAT([Clientes Sin Asignar], "#,##0")
@@ -1253,6 +1298,9 @@ HTML Pagina Autor Oficial =
 #### 87. `HTML KPI P3 1 Entrega Exitosa`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Tasa Entrega Exitosa](recursos/kpi_p3_1.png)
+
 ```dax
 HTML KPI P3 1 Entrega Exitosa =
 VAR _Val = FORMAT([Tasa Entrega Exitosa %], "0.0%")
@@ -1268,6 +1316,9 @@ RETURN
 #### 88. `HTML KPI P3 2 Pedidos Cancelados`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Pedidos Cancelados](recursos/kpi_p3_2.png)
+
 ```dax
 HTML KPI P3 2 Pedidos Cancelados =
 VAR _Val = FORMAT([Pedidos Cancelados], "#,##0")
@@ -1283,6 +1334,9 @@ RETURN
 #### 89. `HTML KPI P3 3 Pedidos Devueltos`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Pedidos Devueltos](recursos/kpi_p3_3.png)
+
 ```dax
 HTML KPI P3 3 Pedidos Devueltos =
 VAR _Val = FORMAT([Pedidos Devueltos], "#,##0")
@@ -1298,6 +1352,9 @@ RETURN
 #### 90. `HTML KPI P3 4 Producto Averiado`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Prod. Averiados](recursos/kpi_p3_4.png)
+
 ```dax
 HTML KPI P3 4 Producto Averiado =
 VAR _Val = FORMAT([Pedidos Averiados], "#,##0")
@@ -1313,6 +1370,9 @@ RETURN
 #### 91. `HTML KPI P3 5 Ventas Credito`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Impacto Cancelados](recursos/kpi_p3_5.png)
+
 ```dax
 HTML KPI P3 5 Ventas Credito =
 VAR _Val = FORMAT([Participacion Crédito %], "0.0%")
@@ -1331,6 +1391,9 @@ RETURN
 #### 92. `HTML KPI P4 1 Unidades Vendidas`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Productos Activos](recursos/kpi_p4_1.png)
+
 ```dax
 HTML KPI P4 1 Unidades Vendidas =
 VAR _Val = FORMAT([Unidades Vendidas], "#,##0")
@@ -1346,6 +1409,9 @@ RETURN
 #### 93. `HTML KPI P4 2 Costo Total`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Stock Actual Total](recursos/kpi_p4_2.png)
+
 ```dax
 HTML KPI P4 2 Costo Total =
 VAR _Val = "RD$ " & FORMAT(DIVIDE([Costo Total], 1000000, 0), "#,##0.0") & "M"
@@ -1361,6 +1427,9 @@ RETURN
 #### 94. `HTML KPI P4 3 Producto Estrella`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Stock Crítico (<20)](recursos/kpi_p4_3.png)
+
 ```dax
 HTML KPI P4 3 Producto Estrella =
 VAR _Val = [Producto Estrella Nombre]
@@ -1376,6 +1445,9 @@ RETURN
 #### 95. `HTML KPI P4 4 Stock Actual Total`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Stock Alerta (20-45)](recursos/kpi_p4_4.png)
+
 ```dax
 HTML KPI P4 4 Stock Actual Total =
 VAR _Val = FORMAT([Stock Actual Total], "#,##0") & " Unds"
@@ -1391,6 +1463,9 @@ RETURN
 #### 96. `HTML KPI P4 5 Stock Critico`
 - **Intención y qué logra:** Tarjeta KPI ejecutiva en HTML/CSS con semáforo e indicador visual.
 - **Cómo aplicarla:** Se asigna al visual `HTML Content` en la fila superior de KPIs.
+
+![KPI Card Margen Catálogo](recursos/kpi_p4_5.png)
+
 ```dax
 HTML KPI P4 5 Stock Critico =
 VAR _Val = FORMAT([Productos Stock Critico], "#,##0") & " Productos"
