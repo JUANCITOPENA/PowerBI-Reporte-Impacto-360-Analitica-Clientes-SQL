@@ -560,6 +560,12 @@ RETURN
 
 ### 📂 `07. Tooltips Storytelling` (11 medidas)
 
+> 🖼️ **Vista previa real de los Tooltips en Power BI Desktop:**
+>
+> ![Tooltip Categoría y Rentabilidad](recursos/tooltip_storytelling_demo_1.png)
+> ![Tooltip Logística y Entregas](recursos/tooltip_storytelling_demo_2.png)
+> ![Tooltip Ejecutivo Pareto ABC](recursos/tooltip_storytelling_demo_3.png)
+
 #### 55. `HTML Tooltip 01 Evolucion Mensual`
 - **Intención y qué logra:** Tooltip narrativo con KPIs grandes, gráficos SVG multi-elemento y recomendación de negocio.
 - **Cómo aplicarla:** Se vincula a una página oculta tipo `Tooltip` y a los gráficos del dashboard.
@@ -1421,9 +1427,10 @@ Cada gráfico y tabla del dashboard dispara un **Tooltip Ejecutivo personalizado
 | 10 | `tt_10_producto_inventario` | Termómetro de Stock de 3 zonas con marcador actual | `p4_top10_productos`, `p4_control_inventario` |
 | 11 | `tt_11_clientes_abc` | **Resumen Ejecutivo Grande (`520×380`)**: Donut + Balance Pareto | `p5_pareto_abc`, `p5_estatus_retencion`, `p5_antiguedad_recencia`, `p5_detalle_abc` |
 
-### 🖼️ Demos de Tooltips en Acción
-![Demo Tooltip RFM](recursos/tooltip_storytelling_demo_1.png)
-![Demo Tooltip Ejecutivo Pareto ABC](recursos/tooltip_storytelling_demo_2.png)
+### 🖼️ Demos de Tooltips en Acción (Capturas Reales de Power BI Desktop)
+![Demo Tooltip 1 - Categoría y Rentabilidad](recursos/tooltip_storytelling_demo_1.png)
+![Demo Tooltip 2 - Logística y Entregas](recursos/tooltip_storytelling_demo_2.png)
+![Demo Tooltip 3 - Resumen Ejecutivo Pareto ABC](recursos/tooltip_storytelling_demo_3.png)
 
 ---
 
