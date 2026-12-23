@@ -569,6 +569,9 @@ RETURN
 #### 55. `HTML Tooltip 01 Evolucion Mensual`
 - **Intención y qué logra:** Tooltip narrativo con KPIs grandes, gráficos SVG multi-elemento y recomendación de negocio.
 - **Cómo aplicarla:** Se vincula a una página oculta tipo `Tooltip` y a los gráficos del dashboard.
+
+![Captura Real Tooltip 01](recursos/tt_01.png)
+
 ```dax
 HTML Tooltip 01 Evolucion Mensual =
 VAR _Mes = SELECTEDVALUE(Dim_Calendario[Mes], "Periodo")
@@ -605,6 +608,9 @@ RETURN
 #### 56. `HTML Tooltip 02 Categoria Rentabilidad`
 - **Intención y qué logra:** Tooltip narrativo con KPIs grandes, gráficos SVG multi-elemento y recomendación de negocio.
 - **Cómo aplicarla:** Se vincula a una página oculta tipo `Tooltip` y a los gráficos del dashboard.
+
+![Captura Real Tooltip 02](recursos/tt_02.png)
+
 ```dax
 HTML Tooltip 02 Categoria Rentabilidad =
 VAR _Cat = SELECTEDVALUE(vw_ReporteImpacto360[Categoria], "Categoría")
@@ -640,6 +646,9 @@ RETURN
 #### 57. `HTML Tooltip 03 Segmento Cliente RFM`
 - **Intención y qué logra:** Tooltip narrativo con KPIs grandes, gráficos SVG multi-elemento y recomendación de negocio.
 - **Cómo aplicarla:** Se vincula a una página oculta tipo `Tooltip` y a los gráficos del dashboard.
+
+![Captura Real Tooltip 03](recursos/tt_03.png)
+
 ```dax
 HTML Tooltip 03 Segmento Cliente RFM =
 VAR _Seg = SELECTEDVALUE(vw_ReporteImpacto360[TipoCliente], "Segmento")
@@ -674,6 +683,9 @@ RETURN
 #### 58. `HTML Tooltip 04 Zona Supervision`
 - **Intención y qué logra:** Tooltip narrativo con KPIs grandes, gráficos SVG multi-elemento y recomendación de negocio.
 - **Cómo aplicarla:** Se vincula a una página oculta tipo `Tooltip` y a los gráficos del dashboard.
+
+![Captura Real Tooltip 04](recursos/tt_04.png)
+
 ```dax
 HTML Tooltip 04 Zona Supervision =
 VAR _Zon = COALESCE(SELECTEDVALUE(vw_ReporteImpacto360[Vendedor]), SELECTEDVALUE(vw_ReporteImpacto360[Supervisor]), SELECTEDVALUE(vw_ReporteImpacto360[Zona]), "Equipo Comercial")
@@ -708,6 +720,9 @@ RETURN
 #### 59. `HTML Tooltip 05 Campanas Descuento`
 - **Intención y qué logra:** Tooltip narrativo con KPIs grandes, gráficos SVG multi-elemento y recomendación de negocio.
 - **Cómo aplicarla:** Se vincula a una página oculta tipo `Tooltip` y a los gráficos del dashboard.
+
+![Captura Real Tooltip 05](recursos/tt_05.png)
+
 ```dax
 HTML Tooltip 05 Campanas Descuento =
 VAR _Niv = SELECTEDVALUE(vw_ReporteImpacto360[NivelDescuento], "Nivel de Descuento")
@@ -741,6 +756,9 @@ RETURN
 #### 60. `HTML Tooltip 06 Cliente VIP Cartera`
 - **Intención y qué logra:** Tooltip narrativo con KPIs grandes, gráficos SVG multi-elemento y recomendación de negocio.
 - **Cómo aplicarla:** Se vincula a una página oculta tipo `Tooltip` y a los gráficos del dashboard.
+
+![Captura Real Tooltip 06](recursos/tt_06.png)
+
 ```dax
 HTML Tooltip 06 Cliente VIP Cartera =
 VAR _Cli = SELECTEDVALUE(vw_ReporteImpacto360[Cliente], "Cliente")
@@ -778,6 +796,9 @@ RETURN
 #### 61. `HTML Tooltip 07 Logistica Ciudad`
 - **Intención y qué logra:** Tooltip narrativo con KPIs grandes, gráficos SVG multi-elemento y recomendación de negocio.
 - **Cómo aplicarla:** Se vincula a una página oculta tipo `Tooltip` y a los gráficos del dashboard.
+
+![Captura Real Tooltip 07](recursos/tt_07.png)
+
 ```dax
 HTML Tooltip 07 Logistica Ciudad =
 VAR _Ciu = SELECTEDVALUE(vw_ReporteImpacto360[Ciudad], "Ciudad")
@@ -813,6 +834,9 @@ RETURN
 #### 62. `HTML Tooltip 08 Cobranza Pago`
 - **Intención y qué logra:** Tooltip narrativo con KPIs grandes, gráficos SVG multi-elemento y recomendación de negocio.
 - **Cómo aplicarla:** Se vincula a una página oculta tipo `Tooltip` y a los gráficos del dashboard.
+
+![Captura Real Tooltip 08](recursos/tt_08.png)
+
 ```dax
 HTML Tooltip 08 Cobranza Pago =
 VAR _Cond = COALESCE(SELECTEDVALUE(vw_ReporteImpacto360[CondicionPago]), SELECTEDVALUE(vw_ReporteImpacto360[MetodoPago]), "Condición de Pago")
@@ -845,6 +869,9 @@ RETURN
 #### 63. `HTML Tooltip 09 Incidencias Tendencia`
 - **Intención y qué logra:** Tooltip narrativo con KPIs grandes, gráficos SVG multi-elemento y recomendación de negocio.
 - **Cómo aplicarla:** Se vincula a una página oculta tipo `Tooltip` y a los gráficos del dashboard.
+
+![Captura Real Tooltip 09](recursos/tt_09.png)
+
 ```dax
 HTML Tooltip 09 Incidencias Tendencia =
 VAR _Mes = SELECTEDVALUE(Dim_Calendario[Mes], "Periodo")
@@ -883,6 +910,9 @@ RETURN
 #### 64. `HTML Tooltip 10 Producto Inventario`
 - **Intención y qué logra:** Tooltip narrativo con KPIs grandes, gráficos SVG multi-elemento y recomendación de negocio.
 - **Cómo aplicarla:** Se vincula a una página oculta tipo `Tooltip` y a los gráficos del dashboard.
+
+![Captura Real Tooltip 10](recursos/tt_10.png)
+
 ```dax
 HTML Tooltip 10 Producto Inventario =
 VAR _Prod = SELECTEDVALUE(vw_ReporteImpacto360[Producto], "Producto")
@@ -913,6 +943,9 @@ RETURN
 #### 65. `HTML Tooltip 11 Clientes ABC Ejecutivo`
 - **Intención y qué logra:** Tooltip narrativo con KPIs grandes, gráficos SVG multi-elemento y recomendación de negocio.
 - **Cómo aplicarla:** Se vincula a una página oculta tipo `Tooltip` y a los gráficos del dashboard.
+
+![Captura Real Tooltip 11](recursos/tt_11.png)
+
 ```dax
 HTML Tooltip 11 Clientes ABC Ejecutivo =
 VAR _Tit = COALESCE(SELECTEDVALUE(vw_Clientes360_ABC[Cliente]), SELECTEDVALUE(vw_Clientes360_ABC[SegmentoABC]), SELECTEDVALUE(vw_Clientes360_ABC[EstatusActividad]), "Cartera Clientes ABC")
