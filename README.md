@@ -8,6 +8,18 @@
 
 ---
 
+## 🤖 Ingeniería Aumentada con IA: Google Gemini + Antigravity CLI
+
+![Google Gemini + Antigravity CLI](recursos/powered_by_gemini_antigravity.png)
+
+Este proyecto es una demostración práctica del poder de la **Inteligencia Artificial aplicada al Business Intelligence moderno**. Gran parte de la arquitectura avanzada de **Reporte Impacto 360** —incluyendo sus **96 medidas DAX**, los **11 Report Page Tooltips Storytelling en `HTML Content` + CSS + gráficos SVG**, las **25 KPI Cards HTML**, la sincronización de segmentadores, la vista móvil (`mobile.json`) y la automatización del formato modular **PBIP / PBIR / TMDL** conectado a **SQL Server**— fue diseñada, generada y auditada con **Google Gemini y Antigravity CLI**.
+
+> 🎬 **¡No te pierdas el tutorial completo paso a paso!**  
+> Muy pronto en mi canal de YouTube **[`@JuancitoDevV`](https://www.youtube.com/@JuancitoDevV)** estaremos creando **este mismo dashboard desde cero utilizando Inteligencia Artificial (Google Gemini + Antigravity CLI + Power BI + SQL Server)**.  
+> 👉 **[Suscríbete ahora al canal `@JuancitoDevV` y activa la campanita 🔔](https://www.youtube.com/@JuancitoDevV)** para que no te pierdas el estreno ni los próximos proyectos de Datos, Power BI, SQL e IA Generativa.
+
+---
+
 ## 🧭 Índice del Manual
 
 1. [Introducción y Planteamiento del Problema](#-1-introducción-y-planteamiento-del-problema)
